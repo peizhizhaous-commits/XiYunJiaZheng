@@ -1,0 +1,13 @@
+<view class="category-bar">
+  <scroll-view scroll-x="true" enhanced="true" show-scrollbar="{{false}}">
+    <view
+      wx:for="{{items}}"
+      wx:key="*this"
+      class="cat-item {{active === index ? 'active' : ''}}"
+      data-index="{{index}}"
+      bindtap="onTap"
+    >
+      <text class="cat-text">{{item}}</text>
+    </view>
+  </scroll-view>
+</view>

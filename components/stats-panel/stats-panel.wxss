@@ -1,0 +1,53 @@
+.stats-panel {
+  display: flex;
+  align-items: center;
+  background-color: #FFFFFF;
+  padding: 28rpx 24rpx;
+}
+
+.stat-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6rpx;
+}
+
+.stat-value-row {
+  display: flex;
+  align-items: baseline;
+  gap: 4rpx;
+}
+
+.stat-prefix {
+  font-size: 22rpx;
+  color: #0077CC;
+  font-weight: 600;
+}
+
+.stat-num {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #1A2B3C;
+}
+
+.stat-num.highlight {
+  color: #0077CC;
+}
+
+.stat-unit {
+  font-size: 22rpx;
+  color: #5A7A94;
+  margin-left: 2rpx;
+}
+
+.stat-label {
+  font-size: 22rpx;
+  color: #8FA8BC;
+}
+
+.stat-divider {
+  width: 1rpx;
+  height: 50rpx;
+  background-color: #ECF0F4;
+}

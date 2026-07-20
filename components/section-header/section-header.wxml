@@ -1,0 +1,4 @@
+<view class="section-header">
+  <text class="section-title">{{title}}</text>
+  <text wx:if="{{count !== ''}}" class="section-count">{{count}}</text>
+</view>

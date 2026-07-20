@@ -1,0 +1,58 @@
+/* 全局CSS变量 */
+page {
+  /* 主色调 */
+  --color-primary: #0077CC;
+  --color-primary-light: #3399DD;
+  --color-primary-dark: #005FA3;
+  --color-primary-bg: #E8F2F8;
+  
+  /* 辅助色 */
+  --color-secondary: #88AACC;
+  
+  /* 功能色 */
+  --color-success: #059669;
+  --color-warning: #D97706;
+  --color-error: #E74C3C;
+  
+  /* 中性色 */
+  --color-text-primary: #1A2B3C;
+  --color-text-secondary: #5A7A94;
+  --color-text-tertiary: #8FA8BC;
+  
+  /* 背景色 */
+  --color-bg-page: #F5F8FA;
+  --color-bg-card: #FFFFFF;
+  --color-bg-hover: #F8FAFB;
+  
+  /* 边框色 */
+  --color-border: #ECF0F4;
+  --color-border-light: #F5F8FA;
+  
+  /* 圆角 */
+  --radius-sm: 8rpx;
+  --radius-md: 12rpx;
+  --radius-lg: 16rpx;
+  --radius-xl: 20rpx;
+  --radius-full: 999rpx;
+  
+  /* 阴影 */
+  --shadow-sm: 0 2rpx 8rpx rgba(0, 119, 204, 0.06);
+  --shadow-md: 0 4rpx 16rpx rgba(0, 119, 204, 0.08);
+  --shadow-lg: 0 8rpx 32rpx rgba(0, 119, 204, 0.1);
+  
+  /* 间距 */
+  --spacing-xs: 8rpx;
+  --spacing-sm: 12rpx;
+  --spacing-md: 16rpx;
+  --spacing-lg: 24rpx;
+  --spacing-xl: 32rpx;
+  
+  /* 字体大小 */
+  --font-xs: 20rpx;
+  --font-sm: 22rpx;
+  --font-md: 24rpx;
+  --font-lg: 28rpx;
+  --font-xl: 32rpx;
+  --font-2xl: 36rpx;
+  --font-3xl: 40rpx;
+}

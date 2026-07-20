@@ -1,0 +1,17 @@
+.logout-btn {
+  margin: 16rpx 24rpx;
+  padding: 24rpx;
+  background-color: #FFFFFF;
+  border-radius: 16rpx;
+  text-align: center;
+}
+
+.logout-btn:active {
+  background-color: #FFF5F5;
+}
+
+.logout-text {
+  font-size: 28rpx;
+  color: #E74C3C;
+  font-weight: 500;
+}

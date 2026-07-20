@@ -1,0 +1,21 @@
+<view class="menu-list">
+  <view
+    wx:for="{{menus}}"
+    wx:key="id"
+    class="menu-item"
+    data-index="{{index}}"
+    data-title="{{item.title}}"
+    bindtap="onMenuTap"
+  >
+    <view class="menu-left">
+      <text class="menu-icon">{{item.icon}}</text>
+      <text class="menu-title">{{item.title}}</text>
+    </view>
+    <view class="menu-right">
+      <view wx:if="{{item.badge > 0}}" class="badge">
+        <text class="badge-num">{{item.badge}}</text>
+      </view>
+      <text class="menu-arrow">›</text>
+    </view>
+  </view>
+</view>

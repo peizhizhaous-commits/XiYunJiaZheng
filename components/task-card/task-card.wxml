@@ -1,0 +1,38 @@
+<view class="task-card">
+  <view class="card-header">
+    <text class="card-category">{{task.category}}</text>
+    <view class="status-badge status-{{statusClass}}">
+      <text class="status-text">{{task.status}}</text>
+    </view>
+  </view>
+
+  <view class="card-body">
+    <text class="card-title">{{task.title}}</text>
+    <view class="card-info">
+      <text class="info-text">📍 {{task.address}}</text>
+      <text class="info-text">🕐 {{task.date}}</text>
+    </view>
+    <view class="card-price-row">
+      <view class="price-area">
+        <text class="price-symbol">¥</text>
+        <text class="price-value">{{task.price}}</text>
+      </view>
+      <text class="card-distance">{{task.distance}}km</text>
+    </view>
+  </view>
+
+  <view class="card-actions">
+    <view wx:if="{{task.status === '进行中'}}" class="action-btn nav-btn" bindtap="onNavigate">
+      <text class="action-text">去导航</text>
+    </view>
+    <view wx:elif="{{task.status === '待上传'}}" class="action-btn upload-btn" bindtap="onUpload">
+      <text class="action-text">上传照片</text>
+    </view>
+    <view wx:elif="{{task.status === '审核中'}}" class="action-btn review-btn">
+      <text class="action-text">等待审核</text>
+    </view>
+    <view wx:elif="{{task.status === '已完成'}}" class="action-btn done-btn">
+      <text class="action-text">已完成</text>
+    </view>
+  </view>
+</view>

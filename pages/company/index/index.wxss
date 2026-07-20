@@ -1,0 +1,56 @@
+page {
+  background-color: #F5F8FA;
+}
+
+.page {
+  min-height: 100vh;
+  background-color: #F5F8FA;
+}
+
+.publish-btn {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin: 20rpx 24rpx;
+  padding: 24rpx;
+  background-color: #0077CC;
+  border-radius: 16rpx;
+}
+
+.publish-btn:active {
+  background-color: #005FA3;
+}
+
+.publish-icon {
+  font-size: 40rpx;
+  color: #FFFFFF;
+  font-weight: 300;
+}
+
+.publish-content {
+  flex: 1;
+}
+
+.publish-text {
+  display: block;
+  font-size: 30rpx;
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.publish-sub {
+  display: block;
+  font-size: 22rpx;
+  color: rgba(255, 255, 255, 0.8);
+  margin-top: 4rpx;
+}
+
+.section {
+  margin: 0 24rpx 20rpx;
+}
+
+.card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}

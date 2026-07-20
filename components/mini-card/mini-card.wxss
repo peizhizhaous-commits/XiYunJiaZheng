@@ -1,0 +1,84 @@
+.mini-card {
+  background-color: #FFFFFF;
+  border-radius: 12rpx;
+  padding: 16rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 119, 204, 0.06);
+}
+
+.mini-category {
+  display: inline-block;
+  font-size: 18rpx;
+  font-weight: 600;
+  padding: 4rpx 10rpx;
+  border-radius: 6rpx;
+  background-color: #DBEAFE;
+  color: #2563EB;
+  margin-bottom: 8rpx;
+}
+
+.mini-title {
+  display: block;
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #1A2B3C;
+  margin-bottom: 8rpx;
+}
+
+.mini-info {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-bottom: 8rpx;
+}
+
+.mini-time,
+.mini-nanny,
+.mini-wait {
+  font-size: 22rpx;
+  color: #8FA8BC;
+}
+
+.mini-price-row {
+  margin-bottom: 8rpx;
+}
+
+.mini-price {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #E74C3C;
+}
+
+.audit-actions {
+  display: flex;
+  gap: 12rpx;
+  margin-top: 12rpx;
+}
+
+.audit-btn {
+  flex: 1;
+  padding: 12rpx 0;
+  border-radius: 8rpx;
+  text-align: center;
+}
+
+.audit-btn.pass {
+  background-color: #0077CC;
+}
+
+.audit-btn.reject {
+  background-color: #FFF7ED;
+  border: 1rpx solid #FED7AA;
+}
+
+.audit-btn-text {
+  font-size: 24rpx;
+  font-weight: 600;
+}
+
+.audit-btn.pass .audit-btn-text {
+  color: #FFFFFF;
+}
+
+.audit-btn.reject .audit-btn-text {
+  color: #D97706;
+}

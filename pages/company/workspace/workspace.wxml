@@ -1,0 +1,27 @@
+<view class="page">
+  <view class="metrics-section">
+    <view class="metric-card" wx:for="{{metricsItems}}" wx:key="label">
+      <text class="metric-value">{{item.value}}</text>
+      <text class="metric-label">{{item.label}}</text>
+    </view>
+  </view>
+
+  <view class="nanny-section">
+    <text class="section-title">合作阿姨</text>
+    <view class="nanny-list">
+      <view class="nanny-item" wx:for="{{nannyList}}" wx:key="id">
+        <avatar name="{{item.name}}" size="sm"></avatar>
+        <view class="nanny-info">
+          <view class="nanny-name-row">
+            <text class="nanny-name">{{item.name}}</text>
+            <text class="nanny-level">{{item.level}}</text>
+          </view>
+          <text class="nanny-stats">接单 {{item.orderCount}}次 | 好评 {{item.goodRate}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view style="height: 130rpx;"></view>
+  <custom-tab-bar selected="{{1}}"></custom-tab-bar>
+</view>

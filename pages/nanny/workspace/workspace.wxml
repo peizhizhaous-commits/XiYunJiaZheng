@@ -1,0 +1,22 @@
+<view class="page">
+  <stats-panel items="{{statsItems}}"></stats-panel>
+
+  <view class="tabs-wrapper">
+    <scroll-view scroll-x="true" enhanced="true" show-scrollbar="{{false}}">
+      <view
+        wx:for="{{statusTabs}}"
+        wx:key="*this"
+        class="status-tab {{activeTab === index ? 'active' : ''}}"
+        data-index="{{index}}"
+        bindtap="onTabTap"
+      >
+        <text class="tab-text">{{item}}</text>
+      </view>
+    </scroll-view>
+  </view>
+
+  <scroll-view class="task-list" scroll-y="true" enhanced="true">
+    <empty-state wx:if="{{filteredList.length === 0}}" icon="📝" text="暂无任务"></empty-state>
+    <task-card wx:for="{{filteredList}}" wx:key="id" task="{{item}}" bind:navigate="onNavigate" bind:upload="onUpload"></task-card>
+  </scroll-view>
+</view>

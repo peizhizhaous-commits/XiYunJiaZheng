@@ -1,0 +1,35 @@
+<view class="order-card" bindtap="onCardTap">
+  <view class="card-header">
+    <view class="card-tag">
+      <text class="tag-text">{{order.category}}</text>
+    </view>
+    <view class="card-distance">
+      <text class="distance-text">{{order.distance}}km</text>
+    </view>
+  </view>
+
+  <text class="card-title">{{order.title}}</text>
+
+  <view class="card-info">
+    <text class="info-text">📍 {{order.address}}</text>
+  </view>
+  <view class="card-info">
+    <text class="info-text">🕐 {{order.date}}</text>
+  </view>
+
+  <view class="card-price-row">
+    <view class="price-area">
+      <text class="price-yen">¥</text>
+      <text class="price-num">{{order.price}}</text>
+    </view>
+  </view>
+
+  <view class="card-actions">
+    <view class="btn-share" catchtap="onShareTap">
+      <text class="btn-share-text">分享</text>
+    </view>
+    <view class="btn-grab" catchtap="onGrabTap">
+      <text class="btn-grab-text">抢单</text>
+    </view>
+  </view>
+</view>

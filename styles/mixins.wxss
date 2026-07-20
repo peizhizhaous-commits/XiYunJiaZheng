@@ -1,0 +1,117 @@
+/* 通用样式类 */
+
+/* 页面容器 */
+.page {
+  min-height: 100vh;
+  background-color: #F5F8FA;
+}
+
+/* 卡片基础样式 */
+.card {
+  background-color: #FFFFFF;
+  border-radius: 16rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 119, 204, 0.06);
+}
+
+/* 弹性布局 */
+.flex {
+  display: flex;
+}
+
+.flex-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.flex-1 {
+  flex: 1;
+}
+
+/* 文字截断 */
+.text-ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.text-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* 按钮样式 */
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12rpx;
+  font-weight: 600;
+}
+
+.btn-primary {
+  background-color: #0077CC;
+  color: #FFFFFF;
+}
+
+.btn-primary:active {
+  background-color: #005FA3;
+}
+
+.btn-outline {
+  background-color: transparent;
+  border: 2rpx solid #0077CC;
+  color: #0077CC;
+}
+
+.btn-outline:active {
+  background-color: #E8F2F8;
+}
+
+.btn-danger {
+  background-color: #E74C3C;
+  color: #FFFFFF;
+}
+
+.btn-danger:active {
+  background-color: #C0392B;
+}
+
+/* 分隔线 */
+.divider {
+  height: 1rpx;
+  background-color: #ECF0F4;
+}
+
+.divider-vertical {
+  width: 1rpx;
+  height: 50rpx;
+  background-color: #ECF0F4;
+}
+
+/* 安全区域 */
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* 加载状态 */
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 200rpx;
+  color: #8FA8BC;
+}

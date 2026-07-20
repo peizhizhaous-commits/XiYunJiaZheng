@@ -1,0 +1,44 @@
+page {
+  background-color: #F5F8FA;
+}
+
+.page {
+  min-height: 100vh;
+  background-color: #F5F8FA;
+}
+
+.tabs-wrapper {
+  background-color: #FFFFFF;
+  padding: 16rpx 24rpx;
+  border-bottom: 1rpx solid #ECF0F4;
+}
+
+.tabs-wrapper scroll-view {
+  white-space: nowrap;
+}
+
+.status-tab {
+  display: inline-block;
+  padding: 12rpx 24rpx;
+  margin-right: 16rpx;
+  border-radius: 32rpx;
+  background-color: #E8F2F8;
+}
+
+.status-tab.active {
+  background-color: #0077CC;
+}
+
+.tab-text {
+  font-size: 24rpx;
+  color: #5A7A94;
+}
+
+.status-tab.active .tab-text {
+  color: #FFFFFF;
+}
+
+.task-list {
+  padding: 20rpx 24rpx;
+  height: calc(100vh - 300rpx);
+}

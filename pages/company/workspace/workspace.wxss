@@ -1,0 +1,99 @@
+page {
+  background-color: #F5F8FA;
+}
+
+.page {
+  min-height: 100vh;
+  background-color: #F5F8FA;
+}
+
+.metrics-section {
+  display: flex;
+  gap: 16rpx;
+  padding: 24rpx;
+}
+
+.metric-card {
+  flex: 1;
+  background-color: #FFFFFF;
+  border-radius: 16rpx;
+  padding: 20rpx 16rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 119, 204, 0.06);
+}
+
+.metric-value {
+  font-size: 32rpx;
+  font-weight: 800;
+  color: #1A2B3C;
+}
+
+.metric-label {
+  font-size: 20rpx;
+  color: #8FA8BC;
+}
+
+.nanny-section {
+  margin: 0 24rpx;
+  background-color: #FFFFFF;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 119, 204, 0.06);
+}
+
+.section-title {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1A2B3C;
+  margin-bottom: 16rpx;
+}
+
+.nanny-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.nanny-item {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  padding: 16rpx;
+  background-color: #F8FAFB;
+  border-radius: 12rpx;
+}
+
+.nanny-info {
+  flex: 1;
+}
+
+.nanny-name-row {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  margin-bottom: 4rpx;
+}
+
+.nanny-name {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #1A2B3C;
+}
+
+.nanny-level {
+  font-size: 18rpx;
+  font-weight: 600;
+  padding: 2rpx 10rpx;
+  border-radius: 6rpx;
+  background-color: #FEF3C7;
+  color: #92400E;
+}
+
+.nanny-stats {
+  font-size: 22rpx;
+  color: #8FA8BC;
+}

@@ -1,0 +1,17 @@
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12rpx;
+}
+
+.section-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1A2B3C;
+}
+
+.section-count {
+  font-size: 22rpx;
+  color: #8FA8BC;
+}

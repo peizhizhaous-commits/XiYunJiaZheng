@@ -1,0 +1,11 @@
+@import './styles/variables.wxss';
+@import './styles/mixins.wxss';
+
+page {
+  font-family: 'Source Han Sans CN', 'Noto Sans SC', 'PingFang SC', 'Helvetica Neue', 'Microsoft YaHei', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+view, text, image {
+  box-sizing: border-box;
+}

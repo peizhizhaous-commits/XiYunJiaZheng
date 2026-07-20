@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "我的",
+  "usingComponents": {
+    "stats-panel": "/components/stats-panel/stats-panel",
+    "menu-list": "/components/menu-list/menu-list",
+    "avatar": "/components/avatar/avatar",
+    "logout-btn": "/components/logout-btn/logout-btn"
+  }
+}

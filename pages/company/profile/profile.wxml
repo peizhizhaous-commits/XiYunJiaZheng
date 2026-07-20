@@ -1,0 +1,33 @@
+<view class="page">
+  <view class="company-header">
+    <view class="company-logo">
+      <text class="logo-text">喜</text>
+    </view>
+    <view class="company-info">
+      <view class="company-name-row">
+        <text class="company-name">喜云家政服务有限公司</text>
+        <view class="cert-tag">
+          <text class="cert-text">已认证</text>
+        </view>
+      </view>
+      <text class="company-id">统一社会信用代码：91110000MA01XXXXX</text>
+    </view>
+  </view>
+
+  <view class="stats-section">
+    <stats-panel items="{{statsItems}}"></stats-panel>
+  </view>
+
+  <view class="menu-section">
+    <menu-list menus="{{menuList}}" bind:menutap="onMenuTap"></menu-list>
+  </view>
+
+  <logout-btn bind:logout="onLogout"></logout-btn>
+
+  <view class="footer">
+    <text class="footer-text">喜云家政派单平台 v1.0</text>
+  </view>
+
+  <view style="height: 130rpx;"></view>
+  <custom-tab-bar selected="{{2}}"></custom-tab-bar>
+</view>

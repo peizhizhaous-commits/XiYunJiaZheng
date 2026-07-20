@@ -1,0 +1,30 @@
+<view class="page">
+  <stats-panel items="{{statsItems}}"></stats-panel>
+
+  <view class="publish-btn" bindtap="onPublish">
+    <text class="publish-icon">+</text>
+    <view class="publish-content">
+      <text class="publish-text">发布新订单</text>
+      <text class="publish-sub">快速派单给附近阿姨</text>
+    </view>
+  </view>
+
+  <view class="section">
+    <section-header title="待匹配" count="{{pendingMatchList.length}}单"></section-header>
+    <view class="card-list">
+      <mini-card wx:for="{{pendingMatchList}}" wx:key="id" order="{{item}}"></mini-card>
+      <empty-state wx:if="{{pendingMatchList.length === 0}}" icon="📋" text="暂无待匹配订单"></empty-state>
+    </view>
+  </view>
+
+  <view class="section">
+    <section-header title="待验收" count="{{pendingAuditList.length}}单"></section-header>
+    <view class="card-list">
+      <mini-card wx:for="{{pendingAuditList}}" wx:key="id" order="{{item}}" showActions="{{true}}" bind:pass="onAuditPass" bind:reject="onAuditReject"></mini-card>
+      <empty-state wx:if="{{pendingAuditList.length === 0}}" icon="📋" text="暂无待验收订单"></empty-state>
+    </view>
+  </view>
+
+  <view style="height: 130rpx;"></view>
+  <custom-tab-bar selected="{{0}}"></custom-tab-bar>
+</view>

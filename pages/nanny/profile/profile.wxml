@@ -1,0 +1,35 @@
+<view class="page" wx:if="{{user}}">
+  <view class="header">
+    <view class="user-row">
+      <avatar name="{{user.nickname}}" size="lg" bind:tap="onAvatarTap"></avatar>
+      <view class="user-info">
+        <view class="name-row">
+          <text class="user-name">{{user.nickname}}</text>
+          <view class="role-tag">
+            <text class="role-text">{{user.credibility.level}}</text>
+          </view>
+        </view>
+        <view class="rating-row">
+          <text class="rating-star">★</text>
+          <text class="rating-num">{{user.rating}}分</text>
+          <text class="review-count">({{user.reviewCount}}条评价)</text>
+        </view>
+        <text class="user-intro">{{user.intro}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="stats-section">
+    <stats-panel items="{{statsItems}}"></stats-panel>
+  </view>
+
+  <view class="menu-section">
+    <menu-list menus="{{menuList}}" bind:menutap="onMenuTap"></menu-list>
+  </view>
+
+  <logout-btn bind:logout="onLogout"></logout-btn>
+
+  <view class="footer">
+    <text class="footer-text">喜云家政派单平台 v1.0</text>
+  </view>
+</view>

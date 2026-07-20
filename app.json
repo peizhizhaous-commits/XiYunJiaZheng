@@ -1,0 +1,47 @@
+{
+  "pages": [
+    "pages/common/role-select/role-select",
+    "pages/nanny/index/index",
+    "pages/nanny/workspace/workspace",
+    "pages/nanny/profile/profile",
+    "pages/nanny/order-detail/order-detail",
+    "pages/company/index/index",
+    "pages/company/workspace/workspace",
+    "pages/company/profile/profile"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#FFFFFF",
+    "navigationBarTitleText": "喜云家政派单平台",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#F5F8FA",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#8FA8BC",
+    "selectedColor": "#0077CC",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/nanny/index/index",
+        "text": "首页",
+        "iconPath": "images/tab_home.png",
+        "selectedIconPath": "images/tab_home_active.png"
+      },
+      {
+        "pagePath": "pages/nanny/workspace/workspace",
+        "text": "工作台",
+        "iconPath": "images/tab_work.png",
+        "selectedIconPath": "images/tab_work_active.png"
+      },
+      {
+        "pagePath": "pages/nanny/profile/profile",
+        "text": "我的",
+        "iconPath": "images/tab_profile.png",
+        "selectedIconPath": "images/tab_profile_active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

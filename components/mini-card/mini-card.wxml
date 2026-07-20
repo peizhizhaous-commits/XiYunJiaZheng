@@ -1,0 +1,20 @@
+<view class="mini-card">
+  <text class="mini-category">{{order.category}}</text>
+  <text class="mini-title">{{order.title}}</text>
+  <view class="mini-info">
+    <text class="mini-time" wx:if="{{order.date}}">🕐 {{order.date}}</text>
+    <text class="mini-nanny" wx:if="{{order.nannyName}}">👩 {{order.nannyName}}</text>
+    <text class="mini-wait" wx:if="{{order.waitTime}}">{{order.waitTime}}</text>
+  </view>
+  <view class="mini-price-row">
+    <text class="mini-price">¥{{order.price}}</text>
+  </view>
+  <view wx:if="{{showActions}}" class="audit-actions">
+    <view class="audit-btn pass" catchtap="onPass">
+      <text class="audit-btn-text">通过</text>
+    </view>
+    <view class="audit-btn reject" catchtap="onReject">
+      <text class="audit-btn-text">驳回</text>
+    </view>
+  </view>
+</view>

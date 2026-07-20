@@ -1,0 +1,119 @@
+.task-card {
+  background-color: #FFFFFF;
+  border-radius: 16rpx;
+  margin-bottom: 16rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 119, 204, 0.06);
+  overflow: hidden;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16rpx 20rpx;
+  border-bottom: 1rpx solid #F5F8FA;
+}
+
+.card-category {
+  font-size: 22rpx;
+  color: #8FA8BC;
+}
+
+.status-badge {
+  padding: 4rpx 12rpx;
+  border-radius: 6rpx;
+}
+
+.status-progress { background-color: #DBEAFE; }
+.status-progress .status-text { color: #2563EB; }
+.status-upload { background-color: #FFF7ED; }
+.status-upload .status-text { color: #D97706; }
+.status-review { background-color: #FEF3C7; }
+.status-review .status-text { color: #D97706; }
+.status-done { background-color: #D1FAE5; }
+.status-done .status-text { color: #059669; }
+
+.status-text {
+  font-size: 20rpx;
+  font-weight: 600;
+}
+
+.card-body {
+  padding: 16rpx 20rpx;
+}
+
+.card-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1A2B3C;
+  margin-bottom: 12rpx;
+}
+
+.card-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+  margin-bottom: 12rpx;
+}
+
+.info-text {
+  font-size: 22rpx;
+  color: #5A7A94;
+}
+
+.card-price-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.price-area {
+  display: flex;
+  align-items: baseline;
+  gap: 4rpx;
+}
+
+.price-symbol {
+  font-size: 22rpx;
+  font-weight: 700;
+  color: #E74C3C;
+}
+
+.price-value {
+  font-size: 32rpx;
+  font-weight: 800;
+  color: #E74C3C;
+}
+
+.card-distance {
+  font-size: 20rpx;
+  color: #8FA8BC;
+  background-color: #F5F8FA;
+  padding: 4rpx 12rpx;
+  border-radius: 6rpx;
+}
+
+.card-actions {
+  padding: 16rpx 20rpx;
+  border-top: 1rpx solid #F5F8FA;
+}
+
+.action-btn {
+  padding: 16rpx 0;
+  border-radius: 12rpx;
+  text-align: center;
+}
+
+.nav-btn { background-color: #0077CC; }
+.upload-btn { background-color: #F97316; }
+.review-btn { background-color: #F5F8FA; }
+.done-btn { background-color: #D1FAE5; }
+
+.action-text {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #FFFFFF;
+}
+
+.review-btn .action-text { color: #8FA8BC; }
+.done-btn .action-text { color: #059669; }

@@ -1,0 +1,31 @@
+.category-bar {
+  background-color: #FFFFFF;
+  padding: 16rpx 24rpx;
+  border-bottom: 1rpx solid #ECF0F4;
+}
+
+.category-bar scroll-view {
+  white-space: nowrap;
+}
+
+.cat-item {
+  display: inline-block;
+  padding: 12rpx 28rpx;
+  margin-right: 16rpx;
+  border-radius: 32rpx;
+  background-color: #E8F2F8;
+}
+
+.cat-item.active {
+  background-color: #0077CC;
+}
+
+.cat-text {
+  font-size: 24rpx;
+  color: #5A7A94;
+  font-weight: 500;
+}
+
+.cat-item.active .cat-text {
+  color: #FFFFFF;
+}

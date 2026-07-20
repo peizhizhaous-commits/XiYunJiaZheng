@@ -1,0 +1,16 @@
+<view class="page">
+  <category-bar items="{{categories}}" active="{{activeCategory}}" bind:change="onCategoryChange"></category-bar>
+
+  <scroll-view class="waterfall-scroll" scroll-y="true" enhanced="true" show-scrollbar="{{false}}">
+    <empty-state wx:if="{{filteredList.length === 0}}" icon="📋" text="暂无订单" hint="下拉刷新获取最新订单"></empty-state>
+
+    <view class="waterfall" wx:else>
+      <view class="waterfall-col">
+        <order-card wx:for="{{leftCol}}" wx:key="id" order="{{item}}" bind:cardtap="onCardTap" bind:share="onShare" bind:grab="onGrab"></order-card>
+      </view>
+      <view class="waterfall-col">
+        <order-card wx:for="{{rightCol}}" wx:key="id" order="{{item}}" bind:cardtap="onCardTap" bind:share="onShare" bind:grab="onGrab"></order-card>
+      </view>
+    </view>
+  </scroll-view>
+</view>
