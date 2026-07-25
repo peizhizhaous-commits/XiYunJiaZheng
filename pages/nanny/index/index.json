@@ -1,8 +1,7 @@
 {
-  "navigationBarTitleText": "喜云家政",
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "抢单大厅",
   "usingComponents": {
-    "category-bar": "/components/category-bar/category-bar",
-    "order-card": "/components/order-card/order-card",
     "empty-state": "/components/empty-state/empty-state"
   }
 }

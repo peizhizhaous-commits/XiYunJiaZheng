@@ -3,7 +3,6 @@
   "usingComponents": {
     "stats-panel": "/components/stats-panel/stats-panel",
     "menu-list": "/components/menu-list/menu-list",
-    "logout-btn": "/components/logout-btn/logout-btn",
-    "custom-tab-bar": "/custom-tab-bar/custom-tab-bar"
+    "logout-btn": "/components/logout-btn/logout-btn"
   }
 }

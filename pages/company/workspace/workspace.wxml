@@ -23,5 +23,4 @@
   </view>
 
   <view style="height: 130rpx;"></view>
-  <custom-tab-bar selected="{{1}}"></custom-tab-bar>
 </view>

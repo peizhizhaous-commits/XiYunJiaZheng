@@ -24,7 +24,7 @@ STATUS_COLOR_MAP[ORDER_STATUS.REJECTED] = { bg: '#FEE2E2', text: '#E74C3C' }
 
 var SERVICE_TYPES = ['日常保洁', '深度保洁', '开荒保洁', '玻璃清洗', '家电清洗']
 
-var CATEGORIES = ['全部', '日常保洁', '深度保洁', '开荒保洁', '玻璃清洗']
+var CATEGORIES = ['全部', '日常保洁', '深度保洁', '开荒保洁', '玻璃清洗', '家电清洗']
 
 var ROLE = {
   NANNY: 'nanny',

@@ -1,15 +1,139 @@
 <view class="page">
-  <category-bar items="{{categories}}" active="{{activeCategory}}" bind:change="onCategoryChange"></category-bar>
+  <view class="header">
+    <view class="header-left">
+      <text class="header-title">抢单大厅</text>
+    </view>
+    <view class="header-right">
+      <view class="city-select">
+        <text class="city-name">{{city}}</text>
+        <text class="city-arrow">▼</text>
+      </view>
+      <view class="msg-btn">
+        <text class="msg-icon">💬</text>
+        <view class="msg-badge">3</view>
+      </view>
+    </view>
+  </view>
 
-  <scroll-view class="waterfall-scroll" scroll-y="true" enhanced="true" show-scrollbar="{{false}}">
+  <view class="category-section">
+    <scroll-view class="category-scroll" scroll-x="true" show-scrollbar="{{false}}">
+      <view class="category-list">
+        <view wx:for="{{categories}}" wx:key="index" class="category-item {{activeCategory === index ? 'active' : ''}}" data-index="{{index}}" bindtap="onCategoryChange">
+          <text class="category-text">{{item}}</text>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view class="filter-section">
+    <view class="filter-item {{sortType === 'composite' ? 'active' : ''}}" bindtap="onSortChange" data-type="composite">
+      <text class="filter-text">综合排序</text>
+    </view>
+    <view class="filter-item {{sortType === 'distance' ? 'active' : ''}}" bindtap="onSortChange" data-type="distance">
+      <text class="filter-text">距离优先</text>
+    </view>
+    <view class="filter-item {{sortType === 'latest' ? 'active' : ''}}" bindtap="onSortChange" data-type="latest">
+      <text class="filter-text">最新发布</text>
+    </view>
+    <view class="filter-item" bindtap="onFilterTap">
+      <text class="filter-text">筛选</text>
+      <text class="filter-icon">▾</text>
+    </view>
+  </view>
+
+  <scroll-view class="order-scroll" scroll-y="true" enhanced="true" show-scrollbar="{{false}}" bindscrolltolower="onScrollToLower">
     <empty-state wx:if="{{filteredList.length === 0}}" icon="📋" text="暂无订单" hint="下拉刷新获取最新订单"></empty-state>
 
-    <view class="waterfall" wx:else>
-      <view class="waterfall-col">
-        <order-card wx:for="{{leftCol}}" wx:key="id" order="{{item}}" bind:cardtap="onCardTap" bind:share="onShare" bind:grab="onGrab"></order-card>
+    <view class="waterfall-container" wx:else>
+      <view class="waterfall-column">
+        <view wx:for="{{leftCol}}" wx:key="id" class="order-card" bindtap="onCardTap" data-id="{{item.id}}">
+          <view class="card-header">
+            <view class="card-tag" style="background-color:{{item.tagBgColor}}">
+              <text class="tag-text" style="color:{{item.tagTextColor}}">{{item.serviceName}}</text>
+            </view>
+            <view class="card-meta">
+              <text class="meta-distance">{{item.distance}}km</text>
+              <text class="meta-time {{item.isNew ? 'new-badge' : ''}}">{{item.publishTimeText}}</text>
+            </view>
+          </view>
+
+          <text class="card-title">{{item.title}}</text>
+
+          <view class="card-address">
+            <text class="address-icon">📍</text>
+            <text class="address-text">{{item.addressShort}}</text>
+          </view>
+
+          <view class="card-requirements" wx:if="{{item.requirementTags && item.requirementTags.length > 0}}">
+            <text wx:for="{{item.requirementTags}}" wx:key="index" class="requirement-tag">{{item}}</text>
+          </view>
+
+          <view class="card-remark" wx:if="{{item.remark}}">
+            <text class="remark-icon">📝</text>
+            <text class="remark-text">{{item.remark}}</text>
+          </view>
+
+          <view class="card-footer">
+            <view class="card-price">
+              <text class="price-symbol">¥</text>
+              <text class="price-value">{{item.price}}</text>
+            </view>
+            <view class="card-actions">
+              <view class="action-share" catchtap="onShare" data-id="{{item.id}}">
+                <text class="share-icon">↗</text>
+                <text class="share-text">分享</text>
+              </view>
+              <view class="action-grab" catchtap="onGrab" data-id="{{item.id}}">
+                <text class="grab-text">抢单</text>
+              </view>
+            </view>
+          </view>
+        </view>
       </view>
-      <view class="waterfall-col">
-        <order-card wx:for="{{rightCol}}" wx:key="id" order="{{item}}" bind:cardtap="onCardTap" bind:share="onShare" bind:grab="onGrab"></order-card>
+      <view class="waterfall-column">
+        <view wx:for="{{rightCol}}" wx:key="id" class="order-card" bindtap="onCardTap" data-id="{{item.id}}">
+          <view class="card-header">
+            <view class="card-tag" style="background-color:{{item.tagBgColor}}">
+              <text class="tag-text" style="color:{{item.tagTextColor}}">{{item.serviceName}}</text>
+            </view>
+            <view class="card-meta">
+              <text class="meta-distance">{{item.distance}}km</text>
+              <text class="meta-time {{item.isNew ? 'new-badge' : ''}}">{{item.publishTimeText}}</text>
+            </view>
+          </view>
+
+          <text class="card-title">{{item.title}}</text>
+
+          <view class="card-address">
+            <text class="address-icon">📍</text>
+            <text class="address-text">{{item.addressShort}}</text>
+          </view>
+
+          <view class="card-requirements" wx:if="{{item.requirementTags && item.requirementTags.length > 0}}">
+            <text wx:for="{{item.requirementTags}}" wx:key="index" class="requirement-tag">{{item}}</text>
+          </view>
+
+          <view class="card-remark" wx:if="{{item.remark}}">
+            <text class="remark-icon">📝</text>
+            <text class="remark-text">{{item.remark}}</text>
+          </view>
+
+          <view class="card-footer">
+            <view class="card-price">
+              <text class="price-symbol">¥</text>
+              <text class="price-value">{{item.price}}</text>
+            </view>
+            <view class="card-actions">
+              <view class="action-share" catchtap="onShare" data-id="{{item.id}}">
+                <text class="share-icon">↗</text>
+                <text class="share-text">分享</text>
+              </view>
+              <view class="action-grab" catchtap="onGrab" data-id="{{item.id}}">
+                <text class="grab-text">抢单</text>
+              </view>
+            </view>
+          </view>
+        </view>
       </view>
     </view>
   </scroll-view>
