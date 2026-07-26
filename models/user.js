@@ -23,6 +23,11 @@ function createUser(raw) {
     roleText: raw.roleText || raw.role || '',
     totalIncome: raw.totalIncome || 0,
     orderHistoryCount: raw.orderHistoryCount || 0,
+    tags: raw.tags || [],
+    serviceYears: raw.serviceYears || 0,
+    reputation: raw.reputation || '',
+    goodReviewRate: raw.goodReviewRate || '',
+    withdrawBalance: raw.withdrawBalance || 0,
     createdAt: raw.createdAt || ''
   }
 }

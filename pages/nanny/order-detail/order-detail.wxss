@@ -1,282 +1,327 @@
+/**
+ * 订单详情页样式文件 - 紧凑版
+ * 目标：所有内容一屏显示，无需滚动
+ */
+
+/* 页面基础样式 */
 page {
-  background-color: #F5F5F5;
+  background-color: #FFFFFF;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
 .page {
   min-height: 100vh;
-  background-color: #F5F5F5;
 }
 
-.detail-header {
-  background-color: #FFFFFF;
-  padding-bottom: 32rpx;
+/* 主内容区域 - 紧凑内边距 */
+.main-content {
+  padding: 16rpx;
+  padding-bottom: 140rpx;
 }
 
-.header-nav {
+/* ============================================
+   公司信息卡片
+   ============================================ */
+
+.company-card {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  padding: 60rpx 32rpx 24rpx;
+  padding: 16rpx;
 }
 
-.back-btn {
+.company-avatar {
   width: 64rpx;
   height: 64rpx;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background-color: rgba(0, 0, 0, 0.05);
+  background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
   border-radius: 50%;
-}
-
-.back-icon {
-  font-size: 48rpx;
-  color: #0F172A;
-  line-height: 1;
-}
-
-.header-title {
-  font-size: 32rpx;
-  font-weight: 600;
-  color: #0F172A;
-}
-
-.header-actions {
-  width: 64rpx;
-  height: 64rpx;
   display: flex;
   align-items: center;
   justify-content: center;
+  font-size: 28rpx;
+  color: #FFFFFF;
+  font-weight: 700;
+  margin-right: 12rpx;
 }
 
-.share-icon {
-  font-size: 32rpx;
-  color: #64748B;
+.company-info {
+  flex: 1;
 }
 
-.order-status-bar {
+.company-name {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #1E293B;
+  display: block;
+  margin-bottom: 4rpx;
+}
+
+.company-meta {
   display: flex;
   align-items: center;
-  padding: 0 32rpx;
-  gap: 16rpx;
+  gap: 6rpx;
 }
 
-.status-tag {
-  display: inline-block;
-  padding: 6rpx 16rpx;
-  border-radius: 8rpx;
-}
-
-.status-text {
+.company-rating {
   font-size: 22rpx;
-  font-weight: 500;
+  color: #F59E0B;
 }
 
-.distance-text {
-  font-size: 24rpx;
-  color: #2563EB;
+.company-divider {
+  font-size: 22rpx;
+  color: #CBD5E1;
 }
 
-.publish-text {
-  font-size: 24rpx;
+.company-count {
+  font-size: 22rpx;
   color: #94A3B8;
 }
 
-.publish-text.new-badge {
+.company-call {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8rpx 16rpx;
+  background-color: #EFF6FF;
+  border-radius: 20rpx;
+}
+
+.call-icon {
+  font-size: 24rpx;
+  margin-bottom: 2rpx;
+}
+
+.call-text {
+  font-size: 20rpx;
   color: #2563EB;
+}
+
+/* ============================================
+   蓝色价格英雄区
+   ============================================ */
+
+.hero-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+  padding: 20rpx;
+  border-radius: 16rpx;
+  margin-top: 8rpx;
+}
+
+.hero-left {
+  flex: 1;
+}
+
+.service-tag {
+  display: inline-block;
+  padding: 4rpx 12rpx;
+  border-radius: 12rpx;
+  font-size: 20rpx;
+  font-weight: 500;
+  background-color: rgba(255, 255, 255, 0.2);
+  color: #FFFFFF;
+  margin-bottom: 8rpx;
+}
+
+.hero-title {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #FFFFFF;
+  line-height: 1.2;
+  display: block;
+  margin-bottom: 6rpx;
+}
+
+.hero-meta {
+  display: flex;
+  align-items: center;
+  gap: 6rpx;
+}
+
+.meta-distance {
+  font-size: 22rpx;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.meta-divider {
+  font-size: 22rpx;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.meta-time {
+  font-size: 22rpx;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.meta-time.highlight {
+  color: #FEF3C7;
   font-weight: 500;
 }
 
-.order-title {
-  font-size: 36rpx;
-  font-weight: 600;
-  color: #0F172A;
-  padding: 24rpx 32rpx;
-  display: block;
+.hero-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
 }
 
-.order-price-row {
+.price-wrap {
   display: flex;
   align-items: baseline;
-  padding: 0 32rpx;
-  gap: 12rpx;
 }
 
 .price-symbol {
-  font-size: 28rpx;
-  color: #EF4444;
-  font-weight: 700;
+  font-size: 24rpx;
+  color: #FFFFFF;
+  font-weight: 600;
 }
 
-.price-value {
-  font-size: 52rpx;
-  color: #EF4444;
+.price-number {
+  font-size: 48rpx;
+  color: #FFFFFF;
   font-weight: 800;
 }
 
-.platform-tag {
-  padding: 6rpx 16rpx;
-  background-color: #DBEAFE;
-  border-radius: 8rpx;
-  margin-left: 16rpx;
+.price-badge {
+  padding: 3rpx 10rpx;
+  background-color: rgba(255, 255, 255, 0.2);
+  border-radius: 6rpx;
+  font-size: 18rpx;
+  color: rgba(255, 255, 255, 0.9);
+  margin-top: 4rpx;
 }
 
-.platform-tag .tag-text {
-  font-size: 22rpx;
-  color: #2563EB;
-}
+/* ============================================
+   信息网格（地址/时间双列）
+   ============================================ */
 
-.info-card {
-  background-color: #FFFFFF;
-  margin-top: 20rpx;
-  padding: 28rpx 32rpx;
-}
-
-.section-title {
-  font-size: 30rpx;
-  font-weight: 600;
-  color: #0F172A;
-  margin-bottom: 20rpx;
-  display: block;
-}
-
-.address-full {
-  font-size: 28rpx;
-  color: #334155;
-  line-height: 1.5;
-  display: block;
-  margin-bottom: 12rpx;
-}
-
-.address-extra {
-  font-size: 26rpx;
-  color: #94A3B8;
-  display: block;
-  margin-bottom: 20rpx;
-}
-
-.nav-btn {
+.info-grid {
   display: flex;
-  align-items: center;
-  padding: 20rpx;
-  background-color: #F8FAFC;
-  border-radius: 12rpx;
-}
-
-.nav-icon {
-  font-size: 32rpx;
-  margin-right: 12rpx;
-}
-
-.nav-text {
-  flex: 1;
-  font-size: 28rpx;
-  color: #334155;
-}
-
-.nav-arrow {
-  font-size: 32rpx;
-  color: #94A3B8;
-}
-
-.time-info {
-  display: flex;
-  align-items: center;
-}
-
-.time-icon {
-  font-size: 32rpx;
-  margin-right: 12rpx;
-}
-
-.time-text {
-  font-size: 28rpx;
-  color: #334155;
-}
-
-.service-content {
-  display: flex;
-  flex-direction: column;
   gap: 12rpx;
+  margin-top: 8rpx;
 }
 
-.content-item {
-  font-size: 26rpx;
-  color: #64748B;
-  line-height: 1.6;
-}
-
-.expand-btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 16rpx 0 8rpx;
-}
-
-.expand-text {
-  font-size: 26rpx;
-  color: #2563EB;
-}
-
-.expand-icon {
-  font-size: 20rpx;
-  color: #2563EB;
-  margin-left: 8rpx;
-}
-
-.requirements {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16rpx;
-}
-
-.requirement-tag {
-  font-size: 24rpx;
-  color: #64748B;
-  background-color: #F1F5F9;
-  padding: 10rpx 20rpx;
-  border-radius: 8rpx;
-}
-
-.remark-text {
-  font-size: 28rpx;
-  color: #64748B;
-  line-height: 1.6;
-}
-
-.order-info-grid {
-  display: flex;
-  flex-direction: column;
-  gap: 20rpx;
-}
-
-.info-row {
-  display: flex;
-  align-items: center;
+.info-item {
+  flex: 1;
+  padding: 16rpx;
 }
 
 .info-label {
-  font-size: 26rpx;
+  font-size: 20rpx;
   color: #94A3B8;
-  width: 160rpx;
+  display: block;
+  margin-bottom: 6rpx;
 }
 
 .info-value {
+  font-size: 24rpx;
+  color: #1E293B;
+  font-weight: 500;
+  display: block;
+  margin-bottom: 2rpx;
+}
+
+.info-sub {
+  font-size: 20rpx;
+  color: #94A3B8;
+  display: block;
+}
+
+/* ============================================
+   内容区块（服务内容/技能要求/备注/订单信息）
+   ============================================ */
+
+.section {
+  padding: 16rpx;
+}
+
+.section-title {
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #1E293B;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.content-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8rpx;
+}
+
+.content-item {
   flex: 1;
-  font-size: 26rpx;
+  min-width: calc(50% - 4rpx);
+  padding: 8rpx 12rpx;
+  background-color: #F8FAFC;
+  border-radius: 6rpx;
+  font-size: 22rpx;
+  color: #64748B;
+  text-align: center;
+}
+
+.tags-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8rpx;
+}
+
+.tag-item {
+  padding: 6rpx 16rpx;
+  background-color: #FEF3C7;
+  border-radius: 16rpx;
+  font-size: 22rpx;
+  color: #D97706;
+}
+
+.remark-text {
+  font-size: 24rpx;
+  color: #64748B;
+  line-height: 1.5;
+}
+
+.detail-row {
+  display: flex;
+  align-items: center;
+  padding: 8rpx 0;
+  border-bottom: 1rpx solid #F1F5F9;
+}
+
+.detail-row:last-child {
+  border-bottom: none;
+}
+
+.detail-label {
+  font-size: 22rpx;
+  color: #94A3B8;
+  width: 120rpx;
+}
+
+.detail-value-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.detail-value {
+  flex: 1;
+  font-size: 22rpx;
   color: #334155;
 }
 
 .copy-btn {
-  padding: 8rpx 20rpx;
-  background-color: #F1F5F9;
-  border-radius: 8rpx;
+  padding: 4rpx 12rpx;
+  background-color: #EFF6FF;
+  border-radius: 6rpx;
+  font-size: 20rpx;
+  color: #2563EB;
+  font-weight: 500;
 }
 
-.copy-text {
-  font-size: 24rpx;
-  color: #2563EB;
-}
+/* ============================================
+   底部操作栏
+   ============================================ */
 
 .bottom-bar {
   position: fixed;
@@ -284,58 +329,81 @@ page {
   left: 0;
   right: 0;
   display: flex;
-  gap: 24rpx;
-  padding: 20rpx 32rpx;
-  padding-bottom: calc(20rpx + env(safe-area-inset-bottom));
+  gap: 16rpx;
+  padding: 16rpx 20rpx;
+  padding-bottom: calc(16rpx + env(safe-area-inset-bottom));
   background-color: #FFFFFF;
-  box-shadow: 0 -4rpx 20rpx rgba(0, 0, 0, 0.06);
+  box-shadow: 0 -4rpx 16rpx rgba(0, 0, 0, 0.06);
 }
 
-.bottom-share {
-  width: 100rpx;
+.bar-btn {
+  flex: 1;
   display: flex;
   align-items: center;
   justify-content: center;
+  gap: 6rpx;
+  padding: 20rpx;
+  border-radius: 28rpx;
 }
 
-.bottom-share .share-text {
-  font-size: 28rpx;
+.bar-share {
+  background-color: #F1F5F9;
+}
+
+.bar-share .bar-icon,
+.bar-share .bar-text {
   color: #64748B;
 }
 
-.bottom-grab {
-  flex: 1;
-  padding: 24rpx 0;
-  background-color: #2563EB;
-  border-radius: 40rpx;
-  text-align: center;
+.bar-grab {
+  background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
 }
 
-.bottom-grab .grab-text {
-  font-size: 32rpx;
+.bar-grab .bar-icon,
+.bar-grab .bar-text {
   color: #FFFFFF;
+}
+
+.bar-icon {
+  font-size: 24rpx;
+}
+
+.bar-text {
+  font-size: 26rpx;
   font-weight: 600;
 }
 
-.viewer-info {
-  padding: 16rpx 32rpx;
-  padding-bottom: calc(16rpx + 160rpx);
-  background-color: #FFFFFF;
-}
+/* ============================================
+   加载状态
+   ============================================ */
 
-.viewer-text {
-  font-size: 24rpx;
-  color: #94A3B8;
-}
-
-.loading-state {
+.loading-page {
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 100vh;
+}
+
+.loading-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.loading-spinner {
+  width: 56rpx;
+  height: 56rpx;
+  border: 4rpx solid #E2E8F0;
+  border-top-color: #2563EB;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
 }
 
 .loading-text {
-  font-size: 28rpx;
+  font-size: 26rpx;
   color: #94A3B8;
 }

@@ -1,6 +1,5 @@
 {
   "navigationStyle": "custom",
-  "navigationBarTitleText": "抢单大厅",
   "usingComponents": {
     "empty-state": "/components/empty-state/empty-state"
   }

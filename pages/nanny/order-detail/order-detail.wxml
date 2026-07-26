@@ -1,115 +1,135 @@
 <view class="page" wx:if="{{order}}">
-  <view class="detail-header">
-    <view class="header-nav">
-      <view class="back-btn" bindtap="onBack">
-        <text class="back-icon">‹</text>
+  <view style="background:linear-gradient(135deg,#1E40AF 0%,#1E3A8A 100%);padding:32rpx 24rpx;">
+    <view style="display:flex;align-items:flex-start;">
+      <view style="width:96rpx;height:96rpx;background:rgba(255,255,255,0.15);border:2rpx solid rgba(255,255,255,0.25);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:44rpx;color:#FFFFFF;font-weight:700;margin-right:18rpx;flex-shrink:0;">
+        {{company.avatar}}
       </view>
-      <text class="header-title">订单详情</text>
-      <view class="header-actions">
-        <text class="share-icon">↗</text>
-      </view>
-    </view>
-
-    <view class="order-status-bar">
-      <view class="status-tag" style="background-color:{{order.tagBgColor}}">
-        <text class="status-text" style="color:{{order.tagTextColor}}">{{order.serviceName}}</text>
-      </view>
-      <text class="distance-text">{{order.distance}}km</text>
-      <text class="publish-text {{order.isNew ? 'new-badge' : ''}}">{{order.publishTimeText}}</text>
-    </view>
-
-    <text class="order-title">{{order.title}}</text>
-
-    <view class="order-price-row">
-      <text class="price-symbol">¥</text>
-      <text class="price-value">{{order.price}}</text>
-      <view class="platform-tag">
-        <text class="tag-text">平台担保</text>
-      </view>
-    </view>
-  </view>
-
-  <view class="info-card">
-    <text class="section-title">服务地址</text>
-    <text class="address-full">{{order.addressFull}}</text>
-    <text class="address-extra">{{order.addressExtra}}</text>
-    <view class="nav-btn" bindtap="onNavigate">
-      <text class="nav-icon">🧭</text>
-      <text class="nav-text">导航</text>
-      <text class="nav-arrow">›</text>
-    </view>
-  </view>
-
-  <view class="info-card">
-    <text class="section-title">服务时间</text>
-    <view class="time-info">
-      <text class="time-icon">📅</text>
-      <text class="time-text">{{order.dateText}}（可协商）</text>
-    </view>
-  </view>
-
-  <view class="info-card">
-    <text class="section-title">服务内容</text>
-    <view class="service-content">
-      <text class="content-item">1. 客厅、卧室、厨房、卫生间日常清洁</text>
-      <text class="content-item">2. 地面吸尘拖地，台面擦试</text>
-      <text class="content-item">3. 垃圾清理，物品归位</text>
-    </view>
-    <view class="expand-btn" bindtap="onExpand">
-      <text class="expand-text">{{isExpanded ? '收起' : '展开'}}</text>
-      <text class="expand-icon">{{isExpanded ? '▲' : '▼'}}</text>
-    </view>
-  </view>
-
-  <view class="info-card">
-    <text class="section-title">技能要求</text>
-    <view class="requirements">
-      <text wx:for="{{order.requirementTags}}" wx:key="index" class="requirement-tag">{{item}}</text>
-    </view>
-  </view>
-
-  <view class="info-card" wx:if="{{order.remark}}">
-    <text class="section-title">备注</text>
-    <text class="remark-text">{{order.remark}}</text>
-  </view>
-
-  <view class="info-card">
-    <text class="section-title">订单信息</text>
-    <view class="order-info-grid">
-      <view class="info-row">
-        <text class="info-label">订单编号</text>
-        <text class="info-value">{{order.id}}</text>
-        <view class="copy-btn" bindtap="onCopy">
-          <text class="copy-text">复制</text>
+      <view style="flex:1;">
+        <text style="font-size:30rpx;color:#FFFFFF;font-weight:600;display:block;margin-bottom:6rpx;">{{company.name}}</text>
+        <view style="display:flex;align-items:center;gap:14rpx;margin-bottom:10rpx;">
+          <text style="font-size:24rpx;color:#FEF3C7;">★{{company.rating}}</text>
+          <text style="font-size:24rpx;color:rgba(255,255,255,0.4);">·</text>
+          <text style="font-size:24rpx;color:rgba(255,255,255,0.85);">{{company.orderCount}}单</text>
+        </view>
+        <view style="display:flex;gap:8rpx;">
+          <view style="padding:4rpx 12rpx;background:rgba(255,255,255,0.15);border-radius:16rpx;">
+            <text style="font-size:18rpx;color:#FFFFFF;">✅ 认证</text>
+          </view>
+          <view style="padding:4rpx 12rpx;background:rgba(255,255,255,0.15);border-radius:16rpx;">
+            <text style="font-size:18rpx;color:#FFFFFF;">💰 保证金</text>
+          </view>
+          <view style="padding:4rpx 12rpx;background:rgba(255,255,255,0.15);border-radius:16rpx;">
+            <text style="font-size:18rpx;color:#FFFFFF;">📝 执照</text>
+          </view>
         </view>
       </view>
-      <view class="info-row">
-        <text class="info-label">发布时间</text>
-        <text class="info-value">{{order.publishedAt}}</text>
-      </view>
-      <view class="info-row">
-        <text class="info-label">付款方式</text>
-        <text class="info-value">线上支付（完成服务后结算）</text>
+      <view style="display:flex;flex-direction:column;align-items:center;padding:12rpx 20rpx;background:rgba(255,255,255,0.15);border-radius:24rpx;" bindtap="onCall">
+        <text style="font-size:28rpx;">📞</text>
+        <text style="font-size:20rpx;color:#FFFFFF;margin-top:2rpx;">联系</text>
       </view>
     </view>
   </view>
 
-  <view class="bottom-bar">
-    <view class="bottom-share" bindtap="onShare">
-      <text class="share-text">分享</text>
+  <view style="background:#FFFFFF;">
+    <view style="padding:14rpx 24rpx;">
+      <view style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10rpx;">
+        <view>
+          <view style="display:inline-block;padding:6rpx 18rpx;border-radius:14rpx;font-size:22rpx;font-weight:500;background-color:{{order.tagBgColor || '#E6F7FF'}};color:{{order.tagTextColor || '#1677FF'}};margin-bottom:6rpx;">
+            {{order.serviceName}}
+          </view>
+          <text style="font-size:30rpx;font-weight:700;color:#1E293B;display:block;">{{order.title}}</text>
+        </view>
+        <view style="text-align:right;">
+          <text style="font-size:52rpx;font-weight:800;color:#EF4444;">¥{{order.price}}</text>
+          <view style="padding:3rpx 10rpx;background:#FFF1F0;border-radius:6rpx;display:inline-block;margin-top:6rpx;">
+            <text style="font-size:18rpx;color:#EF4444;">平台担保</text>
+          </view>
+        </view>
+      </view>
+      <view style="border-top:1rpx dashed #E2E8F0;padding-top:10rpx;">
+        <view style="display:flex;align-items:center;gap:16rpx;">
+          <text style="font-size:24rpx;color:#94A3B8;">📅</text>
+          <text style="font-size:26rpx;color:#334155;font-weight:500;">{{order.dateText || '今天 14:00'}}</text>
+          <text style="font-size:24rpx;color:#94A3B8;">-</text>
+          <text style="font-size:26rpx;color:#334155;">{{order.endTime || '17:00'}}</text>
+          <text style="font-size:22rpx;color:#2563EB;margin-left:auto;padding:4rpx 12rpx;background:#EFF6FF;border-radius:8rpx;">可协商</text>
+        </view>
+      </view>
     </view>
-    <view class="bottom-grab" bindtap="onGrab">
-      <text class="grab-text">立即抢单</text>
+
+    <view style="height:1rpx;background:#F1F5F9;"></view>
+
+    <view style="display:flex;padding:14rpx 24rpx;">
+      <view style="flex:1;text-align:center;padding:16rpx;background:#F8FAFC;border-radius:10rpx;">
+        <text style="font-size:20rpx;color:#94A3B8;display:block;margin-bottom:6rpx;">⏰ 上门时间</text>
+        <text style="font-size:32rpx;color:#2563EB;font-weight:700;">{{order.timeText || '今天'}}</text>
+      </view>
+      <view style="flex:1;text-align:center;padding:16rpx;background:#F8FAFC;border-radius:10rpx;margin-left:10rpx;">
+        <text style="font-size:20rpx;color:#94A3B8;display:block;margin-bottom:6rpx;">⏱️ 时长</text>
+        <text style="font-size:32rpx;color:#2563EB;font-weight:700;">{{order.duration || '2-3'}}h</text>
+      </view>
+      <view style="flex:1;text-align:center;padding:16rpx;background:#F8FAFC;border-radius:10rpx;margin-left:10rpx;">
+        <text style="font-size:20rpx;color:#94A3B8;display:block;margin-bottom:6rpx;">🏠 面积</text>
+        <text style="font-size:32rpx;color:#059669;font-weight:700;">{{order.area || '90'}}㎡</text>
+      </view>
+    </view>
+
+    <view style="height:1rpx;background:#F1F5F9;"></view>
+
+    <view style="padding:14rpx 24rpx;">
+      <view style="display:flex;align-items:center;margin-bottom:8rpx;">
+        <text style="font-size:26rpx;font-weight:600;color:#1E293B;">📍 服务地址</text>
+        <text style="font-size:22rpx;color:#2563EB;margin-left:auto;">距您{{order.distance}}km</text>
+      </view>
+      <text style="font-size:26rpx;color:#1E293B;font-weight:500;display:block;margin-bottom:4rpx;">{{order.addressFull}}</text>
+      <text style="font-size:22rpx;color:#94A3B8;display:block;margin-bottom:8rpx;">{{order.addressExtra}}</text>
+      <view style="display:flex;justify-content:center;padding:10rpx;background:#EFF6FF;border-radius:10rpx;" bindtap="onNavigate">
+        <text style="font-size:26rpx;color:#2563EB;font-weight:500;">🧭 点击导航</text>
+      </view>
+    </view>
+
+    <view style="height:1rpx;background:#F1F5F9;"></view>
+
+    <view style="padding:14rpx 24rpx;">
+      <text style="font-size:26rpx;font-weight:600;color:#1E293B;display:block;margin-bottom:8rpx;">✓ 服务内容</text>
+      <view style="padding:12rpx;background:#F8FAFC;border-radius:10rpx;border:1rpx solid #E2E8F0;">
+        <text style="font-size:24rpx;color:#64748B;line-height:1.6;">1. 客厅、卧室、厨房、卫生间日常清洁\n2. 地面吸尘拖地，台面擦拭\n3. 垃圾清理，物品归位</text>
+      </view>
+    </view>
+
+    <view style="height:1rpx;background:#F1F5F9;"></view>
+
+    <view style="display:flex;padding:10rpx 24rpx;padding-bottom:150rpx;">
+      <view wx:if="{{order.requirementTags && order.requirementTags.length > 0}}" style="flex:1;padding-right:10rpx;">
+        <text style="font-size:26rpx;font-weight:600;color:#1E293B;display:block;margin-bottom:8rpx;">🎯 技能要求</text>
+        <view style="display:flex;flex-wrap:wrap;gap:8rpx;">
+          <view wx:for="{{order.requirementTags}}" wx:key="index" style="padding:6rpx 12rpx;background:#FEF3C7;border-radius:16rpx;">
+            <text style="font-size:22rpx;color:#D97706;">{{item}}</text>
+          </view>
+        </view>
+      </view>
+      <view wx:if="{{order.remark}}" style="flex:1;padding-left:10rpx;">
+        <text style="font-size:26rpx;font-weight:600;color:#1E293B;display:block;margin-bottom:8rpx;">💬 备注</text>
+        <text style="font-size:24rpx;color:#64748B;line-height:1.5;">{{order.remark}}</text>
+      </view>
     </view>
   </view>
 
-  <view class="viewer-info">
-    <text class="viewer-text">12人正在浏览</text>
+  <view style="position:fixed;bottom:0;left:0;right:0;display:flex;gap:16rpx;padding:16rpx 20rpx;padding-bottom:calc(16rpx + env(safe-area-inset-bottom));background:#FFFFFF;box-shadow:0 -4rpx 16rpx rgba(0,0,0,0.06);">
+    <view style="flex:1;display:flex;align-items:center;justify-content:center;gap:6rpx;padding:20rpx;border-radius:28rpx;background:#F1F5F9;" bindtap="onShare">
+      <text style="font-size:26rpx;color:#64748B;">📤</text>
+      <text style="font-size:26rpx;color:#64748B;font-weight:600;">分享</text>
+    </view>
+    <view style="flex:2;display:flex;align-items:center;justify-content:center;gap:6rpx;padding:20rpx;border-radius:28rpx;background:linear-gradient(135deg,#2563EB 0%,#1D4ED8 100%);" bindtap="onGrab">
+      <text style="font-size:26rpx;color:#FFFFFF;">✓</text>
+      <text style="font-size:26rpx;color:#FFFFFF;font-weight:600;">立即抢单</text>
+    </view>
   </view>
 </view>
 
-<view class="page" wx:else>
-  <view class="loading-state">
+<view class="page loading-page" wx:else>
+  <view class="loading-center">
+    <view class="loading-spinner"></view>
     <text class="loading-text">加载中...</text>
   </view>
 </view>

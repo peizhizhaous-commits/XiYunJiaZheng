@@ -8,17 +8,37 @@ page {
 }
 
 .header {
-  background-color: #FFFFFF;
-  padding: 40rpx 24rpx;
-}
-
-.user-row {
-  display: flex;
-  align-items: flex-start;
-  gap: 24rpx;
+  background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+  padding: 48rpx 24rpx 32rpx;
 }
 
 .user-info {
+  display: flex;
+  align-items: center;
+}
+
+.avatar-wrap {
+  margin-right: 20rpx;
+}
+
+.avatar {
+  width: 120rpx;
+  height: 120rpx;
+  background-color: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 4rpx solid rgba(255, 255, 255, 0.3);
+}
+
+.avatar-text {
+  font-size: 52rpx;
+  color: #FFFFFF;
+  font-weight: 700;
+}
+
+.user-detail {
   flex: 1;
 }
 
@@ -30,66 +50,311 @@ page {
 }
 
 .user-name {
-  font-size: 32rpx;
+  font-size: 36rpx;
   font-weight: 700;
-  color: #1A2B3C;
+  color: #FFFFFF;
 }
 
-.role-tag {
-  background-color: #E8F2F8;
+.reputation-tag {
+  background-color: rgba(255, 255, 255, 0.2);
   padding: 4rpx 12rpx;
-  border-radius: 6rpx;
+  border-radius: 20rpx;
 }
 
-.role-text {
+.reputation-text {
+  font-size: 22rpx;
+  color: #FEF3C7;
+}
+
+.user-meta {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.8);
+  display: block;
+  margin-bottom: 4rpx;
+}
+
+.action-section {
+  display: flex;
+  gap: 16rpx;
+  padding: 0 24rpx;
+  margin-top: -24rpx;
+}
+
+.action-card {
+  flex: 1;
+  background-color: #FFFFFF;
+  border-radius: 16rpx;
+  padding: 20rpx;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.06);
+}
+
+.action-icon {
+  font-size: 40rpx;
+  margin-right: 12rpx;
+}
+
+.action-info {
+  flex: 1;
+}
+
+.action-title {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #1E293B;
+  display: block;
+  margin-bottom: 4rpx;
+}
+
+.action-desc {
   font-size: 20rpx;
-  color: #0077CC;
+  color: #94A3B8;
+}
+
+.action-btn {
+  padding: 8rpx 20rpx;
+  border-radius: 20rpx;
+}
+
+.invite-btn {
+  background-color: #EF4444;
+}
+
+.invite-btn .btn-text {
+  color: #FFFFFF;
+}
+
+.action-status {
+  display: flex;
+  align-items: center;
+  gap: 4rpx;
+}
+
+.status-text {
+  font-size: 24rpx;
+  color: #059669;
   font-weight: 600;
 }
 
-.rating-row {
+.status-arrow {
+  font-size: 28rpx;
+  color: #94A3B8;
+}
+
+.service-section,
+.income-section,
+.menu-section,
+.contact-section {
+  margin-top: 16rpx;
+  background-color: #FFFFFF;
+}
+
+.section-header {
+  padding: 20rpx 24rpx;
+  border-bottom: 1rpx solid #F1F5F9;
+}
+
+.section-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1E293B;
+}
+
+.service-grid {
+  display: flex;
+  padding: 16rpx 24rpx;
+}
+
+.service-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20rpx 0;
+}
+
+.service-icon-wrap {
+  width: 80rpx;
+  height: 80rpx;
+  background-color: #F8FAFC;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12rpx;
+}
+
+.service-icon {
+  font-size: 36rpx;
+}
+
+.service-name {
+  font-size: 24rpx;
+  color: #64748B;
+}
+
+.income-list {
+  padding: 0 24rpx;
+}
+
+.income-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #F1F5F9;
+}
+
+.income-item:last-child {
+  border-bottom: none;
+}
+
+.income-left {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.income-icon {
+  font-size: 32rpx;
+}
+
+.income-title {
+  font-size: 26rpx;
+  color: #1E293B;
+}
+
+.income-right {
   display: flex;
   align-items: center;
   gap: 8rpx;
-  margin-bottom: 8rpx;
 }
 
-.rating-star {
+.income-balance {
   font-size: 24rpx;
-  color: #F39C12;
+  color: #64748B;
 }
 
-.rating-num {
-  font-size: 24rpx;
-  color: #1A2B3C;
-  font-weight: 600;
+.income-arrow {
+  font-size: 28rpx;
+  color: #94A3B8;
 }
 
-.review-count {
-  font-size: 20rpx;
-  color: #8FA8BC;
+.menu-list {
+  padding: 0 24rpx;
 }
 
-.user-intro {
-  font-size: 22rpx;
-  color: #5A7A94;
-}
-
-.stats-section {
-  margin-top: 16rpx;
-}
-
-.menu-section {
-  margin: 16rpx 24rpx;
-}
-
-.footer {
+.menu-item {
   display: flex;
-  justify-content: center;
-  padding: 48rpx 0;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid #F1F5F9;
 }
 
-.footer-text {
-  font-size: 20rpx;
-  color: #8FA8BC;
+.menu-item:last-child {
+  border-bottom: none;
+}
+
+.menu-left {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.menu-icon {
+  font-size: 32rpx;
+}
+
+.menu-title {
+  font-size: 26rpx;
+  color: #1E293B;
+}
+
+.menu-right {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.menu-desc {
+  font-size: 22rpx;
+  color: #94A3B8;
+}
+
+.menu-arrow {
+  font-size: 28rpx;
+  color: #94A3B8;
+}
+
+.contact-content {
+  padding: 20rpx 24rpx;
+}
+
+.contact-desc {
+  font-size: 24rpx;
+  color: #64748B;
+  display: block;
+  margin-bottom: 16rpx;
+}
+
+.wechat-info {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.wechat-label {
+  font-size: 24rpx;
+  color: #64748B;
+}
+
+.wechat-value {
+  font-size: 24rpx;
+  color: #1E293B;
+  font-weight: 500;
+}
+
+.copy-btn {
+  margin-left: auto;
+  padding: 8rpx 24rpx;
+  background-color: #2563EB;
+  border-radius: 20rpx;
+}
+
+.copy-text {
+  font-size: 24rpx;
+  color: #FFFFFF;
+}
+
+.loading-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.loading-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.loading-spinner {
+  width: 56rpx;
+  height: 56rpx;
+  border: 4rpx solid #E2E8F0;
+  border-top-color: #2563EB;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.loading-text {
+  font-size: 26rpx;
+  color: #94A3B8;
 }

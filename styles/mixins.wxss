@@ -90,17 +90,7 @@
   background-color: #C0392B;
 }
 
-/* 分隔线 */
-.divider {
-  height: 1rpx;
-  background-color: #ECF0F4;
-}
 
-.divider-vertical {
-  width: 1rpx;
-  height: 50rpx;
-  background-color: #ECF0F4;
-}
 
 /* 安全区域 */
 .safe-bottom {

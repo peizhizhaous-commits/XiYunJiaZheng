@@ -4,25 +4,13 @@ var userService = require('../../../services/user-service')
 Page({
   data: {
     user: null,
-    statsItems: [],
-    menuList: [
-      { id: 1, title: '消息通知', icon: '🔔', badge: 3 },
-      { id: 2, title: '隐私政策', icon: '🔒', badge: 0 },
-      { id: 3, title: '设置', icon: '⚙️', badge: 0 },
-      { id: 4, title: '帮助中心', icon: '❓', badge: 0 }
-    ]
+    wechatId: 'xiyunjiazheng'
   },
 
   onLoad: function() {
     var self = this
     nannyStore.loadProfile().then(function(user) {
-      self.setData({
-        user: user,
-        statsItems: [
-          { value: user.totalIncome, prefix: '¥', label: '累计收入' },
-          { value: user.orderHistoryCount, unit: '单', label: '历史订单' }
-        ]
-      })
+      self.setData({ user: user })
     })
   },
 
@@ -41,9 +29,58 @@ Page({
     })
   },
 
-  onMenuTap: function(e) {
-    var title = e.detail.title
-    wx.showToast({ title: title, icon: 'none' })
+  onInvite: function() {
+    wx.showToast({ title: '邀请好友功能开发中', icon: 'none' })
+  },
+
+  onServiceSkills: function() {
+    wx.showToast({ title: '服务技能', icon: 'none' })
+  },
+
+  onServiceArea: function() {
+    wx.showToast({ title: '服务区域', icon: 'none' })
+  },
+
+  onServiceAlbum: function() {
+    wx.showToast({ title: '服务相册', icon: 'none' })
+  },
+
+  onTraining: function() {
+    wx.showToast({ title: '培训中心', icon: 'none' })
+  },
+
+  onWithdraw: function() {
+    wx.showToast({ title: '收益提现', icon: 'none' })
+  },
+
+  onIncomeDetail: function() {
+    wx.showToast({ title: '收入明细', icon: 'none' })
+  },
+
+  onPersonalInfo: function() {
+    wx.showToast({ title: '个人信息', icon: 'none' })
+  },
+
+  onMessage: function() {
+    wx.showToast({ title: '消息通知', icon: 'none' })
+  },
+
+  onSettings: function() {
+    wx.showToast({ title: '设置', icon: 'none' })
+  },
+
+  onContactService: function() {
+    wx.showToast({ title: '联系客服', icon: 'none' })
+  },
+
+  onCopyWechat: function() {
+    var self = this
+    wx.setClipboardData({
+      data: self.data.wechatId,
+      success: function() {
+        wx.showToast({ title: '微信号已复制', icon: 'success' })
+      }
+    })
   },
 
   onLogout: function() {

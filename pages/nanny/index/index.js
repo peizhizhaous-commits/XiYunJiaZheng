@@ -4,19 +4,32 @@ var constants = require('../../../models/constants')
 
 Page({
   data: {
-    city: '昆明市',
+    city: '昆明市官渡区',
     categories: constants.CATEGORIES,
     activeCategory: 0,
-    sortType: 'latest',
     filteredList: [],
     leftCol: [],
-    rightCol: []
+    rightCol: [],
+    statusBarHeight: 20,
+    capsuleWidth: 80,
+    scrollViewHeight: 0,
+    scrollTop: 0
   },
 
   onLoad: function() {
     var self = this
+    var sysInfo = wx.getSystemInfoSync()
+    var menuButtonInfo = wx.getMenuButtonBoundingClientRect()
+    var navHeight = (sysInfo.statusBarHeight || 20) + 44
+    var categoryHeight = 80
+    var scrollHeight = sysInfo.windowHeight - navHeight - categoryHeight
+    self.setData({
+      statusBarHeight: sysInfo.statusBarHeight || 20,
+      capsuleWidth: menuButtonInfo.width || 80,
+      scrollViewHeight: scrollHeight
+    })
     nannyStore.loadOrders().then(function(list) {
-      list = list.sort(function(a, b) { return self.parseTime(b.publishedAt) - self.parseTime(a.publishedAt) })
+      list = list.sort(function(a, b) { return a.distance - b.distance })
       list = self.processOrders(list)
       self.refreshColumns(list)
     })
@@ -25,7 +38,7 @@ Page({
   onPullDownRefresh: function() {
     var self = this
     nannyStore.loadOrders().then(function(list) {
-      list = list.sort(function(a, b) { return self.parseTime(b.publishedAt) - self.parseTime(a.publishedAt) })
+      list = list.sort(function(a, b) { return a.distance - b.distance })
       list = self.processOrders(list)
       self.refreshColumns(list)
       wx.stopPullDownRefresh()
@@ -48,18 +61,85 @@ Page({
       item.requirementTags = self.extractRequirementTags(item.requirements)
       var publishTime = self.parseTime(item.publishedAt)
       var diffMinutes = Math.floor((now - publishTime) / 60000)
-      if (diffMinutes < 5) {
+      if (diffMinutes < 60) {
         item.isNew = true
         item.publishTimeText = '刚刚发布'
-      } else if (diffMinutes < 60) {
-        item.isNew = false
-        item.publishTimeText = diffMinutes + '分钟前发布'
       } else {
         item.isNew = false
-        item.publishTimeText = Math.floor(diffMinutes / 60) + '小时前发布'
+        var hours = Math.floor(diffMinutes / 60)
+        item.publishTimeText = hours + 'h前发布'
       }
+      item.serviceTimeText = self.formatServiceTime(item.date)
+      item.isUrgent = item.isUrgent || false
+      item.bonus = item.bonus || 0
       return item
     })
+  },
+
+  formatServiceTime: function(dateStr) {
+    if (!dateStr) return '待定'
+    var parts = dateStr.split(' ')
+    var datePart = parts[0] || ''
+    var timePart = parts[1] || ''
+    if (datePart === '现在') {
+      return '现在去'
+    } else if (datePart === '今天') {
+      if (!timePart) return '今天'
+      var hour = parseInt(timePart.split(':')[0]) || 0
+      var minute = parseInt(timePart.split(':')[1]) || 0
+      if (minute > 0) {
+        return '今天' + hour + '点' + minute + '分'
+      } else {
+        return '今天' + hour + '点'
+      }
+    } else if (datePart === '明天') {
+      if (!timePart) return '明天'
+      var hour = parseInt(timePart.split(':')[0]) || 0
+      var minute = parseInt(timePart.split(':')[1]) || 0
+      if (hour < 12) {
+        if (minute > 0) {
+          return '明天上午' + hour + '点' + minute + '分'
+        } else {
+          return '明天上午' + hour + '点'
+        }
+      } else {
+        if (minute > 0) {
+          return '明天下午' + (hour - 12) + '点' + minute + '分'
+        } else {
+          return '明天下午' + (hour - 12) + '点'
+        }
+      }
+    } else if (datePart === '后天') {
+      if (!timePart) return '后天'
+      var hour = parseInt(timePart.split(':')[0]) || 0
+      var minute = parseInt(timePart.split(':')[1]) || 0
+      if (minute > 0) {
+        return '后天' + hour + '点' + minute + '分'
+      } else {
+        return '后天' + hour + '点'
+      }
+    } else if (datePart === '大后天') {
+      if (!timePart) return '大后天'
+      var hour = parseInt(timePart.split(':')[0]) || 0
+      var minute = parseInt(timePart.split(':')[1]) || 0
+      if (minute > 0) {
+        return '大后天' + hour + '点' + minute + '分'
+      } else {
+        return '大后天' + hour + '点'
+      }
+    } else {
+      if (!timePart) return datePart
+      var hour = parseInt(timePart.split(':')[0]) || 0
+      var minute = parseInt(timePart.split(':')[1]) || 0
+      var dateParts = datePart.split('-')
+      var month = dateParts[1] || ''
+      var day = dateParts[2] || ''
+      if (minute > 0) {
+        return month + '月' + day + '日' + hour + '点' + minute + '分'
+      } else {
+        return month + '月' + day + '日' + hour + '点'
+      }
+    }
   },
 
   getServiceConfig: function(serviceCode) {
@@ -94,38 +174,23 @@ Page({
     var cat = this.data.categories[index]
     var all = nannyStore.get('orderList') || []
     var filtered = cat === '全部' ? all : all.filter(function(t) { return t.serviceType === cat || t.serviceName === cat })
-    filtered = filtered.sort(function(a, b) { return this.parseTime(b.publishedAt) - this.parseTime(a.publishedAt) }.bind(this))
+    filtered = filtered.sort(function(a, b) { return a.distance - b.distance })
     filtered = this.processOrders(filtered)
     this.setData({ activeCategory: index })
     this.refreshColumns(filtered)
   },
 
-  onSortChange: function(e) {
-    var type = e.currentTarget.dataset.type
-    var list = nannyStore.get('orderList') || []
-    var sorted = []
-    var self = this
-    
-    if (type === 'distance') {
-      sorted = list.sort(function(a, b) { return a.distance - b.distance })
-    } else if (type === 'latest') {
-      sorted = list.sort(function(a, b) { return self.parseTime(b.publishedAt) - self.parseTime(a.publishedAt) })
-    } else {
-      sorted = list
-    }
-    
-    sorted = this.processOrders(sorted)
-    this.setData({ sortType: type })
-    this.refreshColumns(sorted)
-  },
-
-  onFilterTap: function() {
-    wx.showToast({ title: '筛选功能开发中', icon: 'none' })
-  },
-
   onCardTap: function(e) {
     var id = e.currentTarget.dataset.id
     wx.navigateTo({ url: '/pages/nanny/order-detail/order-detail?id=' + id })
+  },
+
+  onScroll: function(e) {
+    this.setData({ scrollTop: e.detail.scrollTop })
+  },
+
+  onShow: function() {
+    this.setData({ scrollTop: this.data.scrollTop })
   },
 
   onShare: function(e) {

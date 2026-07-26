@@ -1,8 +1,10 @@
 var orderService = require('../../../services/order-service')
+var mock = require('../../../utils/mock')
 
 Page({
   data: {
     order: null,
+    company: mock.companyInfo,
     isExpanded: false
   },
 
@@ -46,6 +48,27 @@ Page({
       order.publishTimeText = Math.floor(diffMinutes / 60) + '小时前发布'
     }
     
+    if (order.date) {
+      var dateParts = order.date.split(' ')
+      order.dateText = order.date
+      order.timeText = dateParts[0] || '今天'
+      
+      var startTime = dateParts[1] || '14:00'
+      var duration = order.duration || '2'
+      var durationParts = duration.split('-')
+      var hours = parseInt(durationParts[1] || durationParts[0] || '2')
+      
+      var timeParts = startTime.split(':')
+      var startHour = parseInt(timeParts[0])
+      var startMinute = parseInt(timeParts[1] || '0')
+      var endHour = startHour + hours
+      var endMinute = startMinute
+      if (endHour >= 24) {
+        endHour = endHour - 24
+      }
+      order.endTime = String(endHour).padStart(2, '0') + ':' + String(endMinute).padStart(2, '0')
+    }
+    
     return order
   },
 
@@ -59,6 +82,19 @@ Page({
 
   onBack: function() {
     wx.navigateBack()
+  },
+
+  onCall: function() {
+    var company = this.data.company
+    if (company && company.phone) {
+      wx.makePhoneCall({
+        phoneNumber: company.phone,
+        success: function() {},
+        fail: function() {
+          wx.showToast({ title: '无法拨打电话', icon: 'none' })
+        }
+      })
+    }
   },
 
   onShare: function() {

@@ -1,22 +1,90 @@
 <view class="page">
-  <stats-panel items="{{statsItems}}"></stats-panel>
-
-  <view class="tabs-wrapper">
-    <scroll-view scroll-x="true" enhanced="true" show-scrollbar="{{false}}">
-      <view
-        wx:for="{{statusTabs}}"
-        wx:key="*this"
-        class="status-tab {{activeTab === index ? 'active' : ''}}"
-        data-index="{{index}}"
-        bindtap="onTabTap"
-      >
-        <text class="tab-text">{{item}}</text>
+  <view class="stats-section">
+    <view class="stat-card">
+      <text class="stat-label">今日收入</text>
+      <view class="stat-value-row">
+        <text class="stat-symbol">¥</text>
+        <text class="stat-value income">{{todayIncome}}</text>
       </view>
-    </scroll-view>
+      <text class="stat-change">{{todayIncomeChange ? '比昨日 ' + todayIncomeChange : ''}}</text>
+    </view>
+    <view class="stat-card">
+      <text class="stat-label">本月收入</text>
+      <view class="stat-value-row">
+        <text class="stat-symbol">¥</text>
+        <text class="stat-value income">{{monthIncome}}</text>
+      </view>
+      <text class="stat-sub">上月 ¥{{lastMonthIncome}}</text>
+    </view>
+    <view class="stat-card">
+      <text class="stat-label">本月单量</text>
+      <text class="stat-value orders">{{monthOrders}}</text>
+      <text class="stat-sub">上月 {{lastMonthOrders}}单</text>
+    </view>
   </view>
 
-  <scroll-view class="task-list" scroll-y="true" enhanced="true">
-    <empty-state wx:if="{{filteredList.length === 0}}" icon="📝" text="暂无任务"></empty-state>
-    <task-card wx:for="{{filteredList}}" wx:key="id" task="{{item}}" bind:navigate="onNavigate" bind:upload="onUpload"></task-card>
-  </scroll-view>
+  <view class="orders-section">
+    <view class="section-header">
+      <text class="section-title">我的待办订单</text>
+    </view>
+    <view class="tabs-bar">
+      <view class="tab-item {{activeTab === 0 ? 'active' : ''}}" data-index="0" bindtap="onTabTap">
+        <text class="tab-text">全部</text>
+        <text class="tab-count">{{tabCounts.all}}</text>
+      </view>
+      <view class="tab-item {{activeTab === 1 ? 'active' : ''}}" data-index="1" bindtap="onTabTap">
+        <text class="tab-text">待出发</text>
+        <text class="tab-count">{{tabCounts.pending}}</text>
+      </view>
+      <view class="tab-item {{activeTab === 2 ? 'active' : ''}}" data-index="2" bindtap="onTabTap">
+        <text class="tab-text">服务中</text>
+        <text class="tab-count">{{tabCounts.serving}}</text>
+      </view>
+      <view class="tab-item {{activeTab === 3 ? 'active' : ''}}" data-index="3" bindtap="onTabTap">
+        <text class="tab-text">待验收</text>
+        <text class="tab-count">{{tabCounts.pendingReview}}</text>
+      </view>
+    </view>
+
+    <view class="order-list" wx:if="{{filteredOrders.length > 0}}">
+      <view class="order-item" wx:for="{{filteredOrders}}" wx:key="id">
+        <view class="order-status status-{{item.status === '进行中' ? 'pending' : item.status === '待上传' ? 'serving' : 'review'}}">
+          <text class="status-text">{{item.status === '进行中' ? '待出发' : item.status === '待上传' ? '服务中' : '待验收'}}</text>
+        </view>
+        <view class="order-content">
+          <view class="order-title-row">
+            <text class="order-title">{{item.serviceName}} {{item.duration}}小时</text>
+            <text class="order-time">{{item.date}}</text>
+          </view>
+          <view class="order-info-row">
+            <text class="order-area">{{item.area || 90}}m²</text>
+            <text class="order-duration">{{item.duration}}h</text>
+          </view>
+          <view class="order-address">
+            <text class="address-text">{{item.addressShort}}</text>
+          </view>
+          <view class="order-address">
+            <text class="address-detail">{{item.addressFull}}</text>
+          </view>
+        </view>
+        <view class="order-price-area">
+          <text class="order-price">¥{{item.price}}</text>
+          <view class="order-btn {{item.status === '进行中' ? 'primary' : 'secondary'}}" data-id="{{item.id}}" bindtap="{{item.status === '进行中' ? 'goToService' : 'goToUpload'}}">
+            <text class="btn-text">{{item.status === '进行中' ? '前往服务' : '去拍照上传'}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="empty-state" wx:else>
+      <text class="empty-icon">📋</text>
+      <text class="empty-text">暂无待办订单</text>
+      <button class="go-home-btn" bindtap="goToHome">去首页抢单</button>
+    </view>
+
+    <view class="view-all-row" bindtap="viewAllOrders">
+      <text class="view-all-text">查看全部订单</text>
+      <text class="view-all-arrow">›</text>
+    </view>
+  </view>
 </view>
