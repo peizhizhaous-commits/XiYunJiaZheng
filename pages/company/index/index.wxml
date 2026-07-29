@@ -1,29 +1,151 @@
-<view class="page">
-  <stats-panel items="{{statsItems}}"></stats-panel>
-
-  <view class="publish-btn" bindtap="onPublish">
-    <text class="publish-icon">+</text>
-    <view class="publish-content">
-      <text class="publish-text">发布新订单</text>
-      <text class="publish-sub">快速派单给附近阿姨</text>
+<view class="page" wx:if="{{loaded}}">
+  <!-- 顶部统计 -->
+  <view class="stats-header">
+    <view class="stat-card">
+      <text class="stat-value">{{stats.todayPublished}}</text>
+      <text class="stat-label">今日发单</text>
+    </view>
+    <view class="stat-card">
+      <text class="stat-value">{{stats.pendingAudit}}</text>
+      <text class="stat-label">待审核</text>
+    </view>
+    <view class="stat-card">
+      <text class="stat-value">{{stats.activeNannies}}</text>
+      <text class="stat-label">活跃阿姨</text>
     </view>
   </view>
 
-  <view class="section">
-    <section-header title="待匹配" count="{{pendingMatchList.length}}单"></section-header>
-    <view class="card-list">
-      <mini-card wx:for="{{pendingMatchList}}" wx:key="id" order="{{item}}"></mini-card>
-      <empty-state wx:if="{{pendingMatchList.length === 0}}" icon="📋" text="暂无待匹配订单"></empty-state>
+  <!-- 发布新订单 -->
+  <view class="action-row">
+    <view class="publish-card" bindtap="onPublish">
+      <view class="publish-left">
+        <view class="publish-icon-box">
+          <view class="icon-plus"></view>
+        </view>
+        <view class="publish-info">
+          <text class="publish-title">发布新订单</text>
+          <text class="publish-desc">单个录入 · 快速派单</text>
+        </view>
+      </view>
+    </view>
+    <view class="batch-card" bindtap="onOpenBatch">
+      <view class="batch-icon-box">
+        <view class="icon-import"></view>
+      </view>
+      <text class="batch-text">批量导入</text>
     </view>
   </view>
 
-  <view class="section">
-    <section-header title="待验收" count="{{pendingAuditList.length}}单"></section-header>
-    <view class="card-list">
-      <mini-card wx:for="{{pendingAuditList}}" wx:key="id" order="{{item}}" showActions="{{true}}" bind:pass="onAuditPass" bind:reject="onAuditReject"></mini-card>
-      <empty-state wx:if="{{pendingAuditList.length === 0}}" icon="📋" text="暂无待验收订单"></empty-state>
+  <!-- 发单模板 -->
+  <view class="template-section">
+    <text class="template-label">快速模板</text>
+    <scroll-view class="template-scroll" scroll-x enable-flex>
+      <view class="template-item" wx:for="{{templates}}" wx:key="id" bindtap="onUseTemplate" data-id="{{item.id}}">
+        <text class="template-name">{{item.name}}</text>
+        <text class="template-duration">{{item.duration}}</text>
+        <text class="template-price">¥{{item.price}}起</text>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 订单管理 Tab -->
+  <view class="order-tabs">
+    <view class="tab-item {{activeTab === 'ongoing' ? 'active' : ''}}" bindtap="onSwitchTab" data-tab="ongoing">
+      <text class="tab-text">进行中</text>
+      <text class="tab-count">{{tabs.ongoing}}</text>
+    </view>
+    <view class="tab-item {{activeTab === 'audit' ? 'active' : ''}}" bindtap="onSwitchTab" data-tab="audit">
+      <text class="tab-text">待审核</text>
+      <text class="tab-count">{{tabs.audit}}</text>
+    </view>
+    <view class="tab-item {{activeTab === 'archived' ? 'active' : ''}}" bindtap="onSwitchTab" data-tab="archived">
+      <text class="tab-text">已归档</text>
     </view>
   </view>
 
-  <view style="height: 130rpx;"></view>
+  <!-- 订单列表 -->
+  <view class="order-list">
+    <view class="order-card" wx:for="{{filteredOrders}}" wx:key="id" bindtap="onOrderDetail" data-id="{{item.id}}">
+      <view class="order-header">
+        <view class="order-status-tag status-{{item.status}}">
+          <text class="status-text">{{item.statusText}}</text>
+        </view>
+        <text class="order-price">¥{{item.price}}</text>
+      </view>
+      <view class="order-body">
+        <view class="order-info">
+          <text class="order-name">{{item.serviceName}}</text>
+          <view class="order-meta">
+            <text class="meta-text">{{item.time}}</text>
+            <text class="meta-dot">·</text>
+            <text class="meta-text">{{item.address}}</text>
+          </view>
+          <view class="order-nanny" wx:if="{{item.nannyName}}">
+            <text class="nanny-label">接单阿姨</text>
+            <text class="nanny-name">{{item.nannyName}}</text>
+          </view>
+        </view>
+      </view>
+      <view class="order-actions" wx:if="{{activeTab === 'audit'}}">
+        <view class="action-btn btn-view" catchtap="onViewPhotos" data-id="{{item.id}}">
+          <text class="btn-text">查看照片</text>
+        </view>
+        <view class="action-btn btn-pass" catchtap="onAuditPass" data-id="{{item.id}}">
+          <text class="btn-text">通过</text>
+        </view>
+        <view class="action-btn btn-reject" catchtap="onAuditReject" data-id="{{item.id}}">
+          <text class="btn-text">驳回</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="empty-state" wx:if="{{filteredOrders.length === 0}}">
+      <text class="empty-icon">📋</text>
+      <text class="empty-text">暂无{{activeTab === 'ongoing' ? '进行中' : activeTab === 'audit' ? '待审核' : '已归档'}}订单</text>
+    </view>
+  </view>
+
+  <view style="height: 200rpx;"></view>
+
+  <!-- 自定义底部导航 -->
+  <company-tabbar selected="index"></company-tabbar>
+</view>
+
+<!-- 发布成功弹窗 -->
+<view class="modal-mask" wx:if="{{showPublishModal}}" bindtap="onClosePublishModal"></view>
+<view class="publish-modal" wx:if="{{showPublishModal}}">
+  <view class="modal-icon-wrap">
+    <view class="modal-icon-success"></view>
+  </view>
+  <text class="modal-title">发布成功</text>
+  <text class="modal-desc">已推送给 {{nearbyCount}} 位附近阿姨，请等待抢单</text>
+  <view class="modal-progress">
+    <view class="progress-step done"><text class="step-text">✓ 已推送</text></view>
+    <view class="progress-line"></view>
+    <view class="progress-step active"><text class="step-text">抢单中...</text></view>
+  </view>
+  <view class="modal-btn" bindtap="onClosePublishModal">
+    <text class="modal-btn-text">知道了</text>
+  </view>
+</view>
+
+<!-- 批量导入弹窗 -->
+<view class="modal-mask" wx:if="{{showBatchModal}}" bindtap="onCloseBatch"></view>
+<view class="batch-modal" wx:if="{{showBatchModal}}">
+  <view class="batch-header">
+    <text class="batch-title">批量导入订单</text>
+    <view class="batch-close" bindtap="onCloseBatch"><text class="close-text">×</text></view>
+  </view>
+  <view class="batch-tip">
+    <text class="tip-line">每行一个订单，字段用 "|" 分隔</text>
+    <text class="tip-example">格式：服务类型|地址|时间|价格</text>
+    <text class="tip-example">示例：日常保洁2小时|朝阳区建国路88号|今日14:00|80</text>
+  </view>
+  <textarea class="batch-textarea" placeholder="日常保洁2小时|朝阳区建国路88号|今日14:00|80&#10;深度清洁3小时|海淀区中关村1号|今日10:00|150" value="{{batchText}}" bindinput="onBatchInput" maxlength="2000"></textarea>
+  <view class="batch-footer">
+    <text class="batch-count">预计导入 {{batchCount}} 条</text>
+    <view class="batch-btn" bindtap="onConfirmBatch">
+      <text class="batch-btn-text">确认导入</text>
+    </view>
+  </view>
 </view>

@@ -7,7 +7,8 @@
     "pages/nanny/order-detail/order-detail",
     "pages/company/index/index",
     "pages/company/workspace/workspace",
-    "pages/company/profile/profile"
+    "pages/company/profile/profile",
+    "pages/company/order-review/order-review"
   ],
   "window": {
     "navigationBarBackgroundColor": "#FFFFFF",

@@ -1,0 +1,142 @@
+.tabbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 120rpx;
+  background-color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding-bottom: env(safe-area-inset-bottom);
+  box-shadow: 0 -4rpx 16rpx rgba(0, 0, 0, 0.06);
+  z-index: 100;
+}
+
+.tab-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6rpx;
+  padding: 10rpx 0;
+}
+
+.tab-icon-box {
+  width: 56rpx;
+  height: 56rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.tab-text {
+  font-size: 22rpx;
+  color: #8FA8BC;
+  font-weight: 500;
+}
+
+.tab-item.active .tab-text {
+  color: #3B5BDB;
+  font-weight: 600;
+}
+
+/* Icons */
+.icon-home {
+  width: 36rpx;
+  height: 32rpx;
+  position: relative;
+  border: 3rpx solid #8FA8BC;
+  border-bottom: none;
+  border-radius: 18rpx 18rpx 0 0;
+}
+
+.icon-home::before {
+  content: '';
+  position: absolute;
+  bottom: -4rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 24rpx;
+  height: 4rpx;
+  background-color: #8FA8BC;
+  border-radius: 2rpx;
+}
+
+.icon-home.active {
+  border-color: #3B5BDB;
+}
+
+.icon-home.active::before {
+  background-color: #3B5BDB;
+}
+
+.icon-work {
+  width: 36rpx;
+  height: 28rpx;
+  position: relative;
+  border: 3rpx solid #8FA8BC;
+  border-radius: 4rpx;
+}
+
+.icon-work::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 14rpx;
+  height: 3rpx;
+  background-color: #8FA8BC;
+  border-radius: 2rpx;
+  box-shadow: 0 -8rpx 0 #8FA8BC, 0 8rpx 0 #8FA8BC;
+}
+
+.icon-work.active {
+  border-color: #3B5BDB;
+}
+
+.icon-work.active::before {
+  background-color: #3B5BDB;
+  box-shadow: 0 -8rpx 0 #3B5BDB, 0 8rpx 0 #3B5BDB;
+}
+
+.icon-user {
+  width: 30rpx;
+  height: 32rpx;
+  position: relative;
+}
+
+.icon-user::before {
+  content: '';
+  position: absolute;
+  width: 18rpx;
+  height: 18rpx;
+  border: 3rpx solid #8FA8BC;
+  border-radius: 50%;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.icon-user::after {
+  content: '';
+  position: absolute;
+  width: 28rpx;
+  height: 14rpx;
+  border: 3rpx solid #8FA8BC;
+  border-radius: 14rpx 14rpx 0 0;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.icon-user.active::before {
+  border-color: #3B5BDB;
+}
+
+.icon-user.active::after {
+  border-color: #3B5BDB;
+}

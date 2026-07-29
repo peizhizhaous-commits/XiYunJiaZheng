@@ -4,7 +4,11 @@ var userService = require('../../../services/user-service')
 Page({
   data: {
     user: null,
-    wechatId: 'xiyunjiazheng'
+    wechatId: 'xiyunjiazheng',
+    profileProgress: 80,
+    evaluationCount: 128,
+    level: 3,
+    messageCount: 3
   },
 
   onLoad: function() {
@@ -29,8 +33,24 @@ Page({
     })
   },
 
+  onCompleteProfile: function() {
+    wx.showToast({ title: '完善个人资料', icon: 'none' })
+  },
+
   onInvite: function() {
     wx.showToast({ title: '邀请好友功能开发中', icon: 'none' })
+  },
+
+  onVerify: function() {
+    wx.showToast({ title: '已完成实名认证', icon: 'none' })
+  },
+
+  onMyEvaluation: function() {
+    wx.showToast({ title: '我的评价', icon: 'none' })
+  },
+
+  onMyScore: function() {
+    wx.showToast({ title: '我的等级', icon: 'none' })
   },
 
   onServiceSkills: function() {
@@ -42,35 +62,43 @@ Page({
   },
 
   onServiceAlbum: function() {
-    wx.showToast({ title: '服务相册', icon: 'none' })
+    wx.showToast({ title: '我的相册', icon: 'none' })
   },
 
   onTraining: function() {
     wx.showToast({ title: '培训中心', icon: 'none' })
   },
 
-  onWithdraw: function() {
-    wx.showToast({ title: '收益提现', icon: 'none' })
+  onTools: function() {
+    wx.showToast({ title: '服务工具', icon: 'none' })
   },
 
-  onIncomeDetail: function() {
-    wx.showToast({ title: '收入明细', icon: 'none' })
+  onStandard: function() {
+    wx.showToast({ title: '服务规范', icon: 'none' })
   },
 
-  onPersonalInfo: function() {
-    wx.showToast({ title: '个人信息', icon: 'none' })
+  onHelp: function() {
+    wx.showToast({ title: '帮助中心', icon: 'none' })
   },
 
-  onMessage: function() {
-    wx.showToast({ title: '消息通知', icon: 'none' })
+  onFeedback: function() {
+    wx.showToast({ title: '意见反馈', icon: 'none' })
   },
 
-  onSettings: function() {
-    wx.showToast({ title: '设置', icon: 'none' })
+  onOrderNotice: function() {
+    wx.showToast({ title: '订单通知', icon: 'none' })
+  },
+
+  onMessageCenter: function() {
+    wx.showToast({ title: '消息中心', icon: 'none' })
   },
 
   onContactService: function() {
     wx.showToast({ title: '联系客服', icon: 'none' })
+  },
+
+  onSettings: function() {
+    wx.showToast({ title: '设置', icon: 'none' })
   },
 
   onCopyWechat: function() {

@@ -1,32 +1,124 @@
-<view class="page">
-  <view class="company-header">
-    <view class="company-logo">
-      <text class="logo-text">喜</text>
-    </view>
-    <view class="company-info">
-      <view class="company-name-row">
-        <text class="company-name">喜云家政服务有限公司</text>
-        <view class="cert-tag">
-          <text class="cert-text">已认证</text>
+<view class="page" wx:if="{{company}}">
+  <!-- Header -->
+  <view class="header">
+    <view class="user-info">
+      <view class="avatar-wrap">
+        <view class="avatar">
+          <text class="avatar-text">{{company.shortName.charAt(0)}}</text>
         </view>
       </view>
-      <text class="company-id">统一社会信用代码：91110000MA01XXXXX</text>
+      <view class="user-detail">
+        <view class="name-row">
+          <text class="user-name">{{company.shortName}}</text>
+          <view class="reputation-tag">
+            <text class="reputation-text">{{company.creditLabel || '新入驻企业'}}</text>
+          </view>
+        </view>
+        <text class="user-meta">接单 {{company.totalOrders || 0}} 单 · 好评率 {{company.goodRate || '98%'}}</text>
+        <view class="cert-tags">
+          <view class="cert-tag"><text class="cert-dot"></text>营业执照已认证</view>
+          <view class="cert-tag"><text class="cert-dot"></text>实名认证</view>
+        </view>
+      </view>
     </view>
   </view>
 
-  <view class="stats-section">
-    <stats-panel items="{{statsItems}}"></stats-panel>
+  <!-- Quick row -->
+  <view class="quick-row">
+    <view class="quick-item" bindtap="onInvite">
+      <view class="quick-icon-box">
+        <view class="icon-gift"></view>
+      </view>
+      <text class="quick-title">邀请同行</text>
+      <view class="quick-btn"><text class="quick-btn-text">去邀请</text></view>
+    </view>
+    <view class="quick-item" bindtap="onVerify">
+      <view class="quick-icon-box">
+        <view class="icon-shield"></view>
+      </view>
+      <text class="quick-title">企业认证</text>
+      <text class="quick-status">{{company.verified ? '已认证' : '去认证'}}</text>
+    </view>
   </view>
 
+  <!-- Manager Banner -->
+  <view class="manager-banner" bindtap="onCopyWechat">
+    <view class="banner-left">
+      <view class="banner-icon-box">
+        <view class="icon-service"></view>
+      </view>
+      <view class="banner-info">
+        <text class="banner-title">联系平台管家</text>
+        <text class="banner-desc">微信号：{{company.wechat || 'xiyun-manager'}}</text>
+      </view>
+    </view>
+    <view class="copy-btn">
+      <text class="copy-btn-text">复制</text>
+    </view>
+  </view>
+
+  <!-- Func section -->
+  <view class="func-section">
+    <view class="func-grid">
+      <view class="func-item" bindtap="onReviewManage">
+        <view class="func-icon-box"><view class="icon-star"></view></view>
+        <text class="func-name">阿姨评价管理</text>
+      </view>
+      <view class="func-item" bindtap="onInvoice">
+        <view class="func-icon-box"><view class="icon-doc"></view></view>
+        <text class="func-name">发票管理</text>
+      </view>
+      <view class="func-item" bindtap="onContract">
+        <view class="func-icon-box"><view class="icon-book"></view></view>
+        <text class="func-name">合同协议</text>
+      </view>
+      <view class="func-item" bindtap="onDataStats">
+        <view class="func-icon-box"><view class="icon-rule"></view></view>
+        <text class="func-name">数据统计</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- Menu list -->
   <view class="menu-section">
-    <menu-list menus="{{menuList}}" bind:menutap="onMenuTap"></menu-list>
+    <view class="menu-item" bindtap="onCompanySettings">
+      <view class="menu-left">
+        <view class="menu-icon-box"><view class="icon-setting"></view></view>
+        <text class="menu-title">公司信息设置</text>
+      </view>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="onNotice">
+      <view class="menu-left">
+        <view class="menu-icon-box"><view class="icon-bell"></view></view>
+        <text class="menu-title">消息通知</text>
+        <view class="red-dot" wx:if="{{noticeCount > 0}}"><text class="red-dot-num">{{noticeCount}}</text></view>
+      </view>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="onHelp">
+      <view class="menu-left">
+        <view class="menu-icon-box"><view class="icon-help"></view></view>
+        <text class="menu-title">帮助中心</text>
+      </view>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="onFeedback">
+      <view class="menu-left">
+        <view class="menu-icon-box"><view class="icon-msg"></view></view>
+        <text class="menu-title">意见反馈</text>
+      </view>
+      <text class="menu-arrow">›</text>
+    </view>
   </view>
 
-  <logout-btn bind:logout="onLogout"></logout-btn>
+  <view style="height: 200rpx;"></view>
+  <company-tabbar selected="profile"></company-tabbar>
+</view>
 
-  <view class="footer">
-    <text class="footer-text">喜云家政派单平台 v1.0</text>
+<view class="page loading-page" wx:else>
+  <view class="loading-center">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">加载中...</text>
   </view>
-
-  <view style="height: 130rpx;"></view>
 </view>

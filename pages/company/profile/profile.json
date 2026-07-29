@@ -1,8 +1,6 @@
 {
-  "navigationBarTitleText": "公司中心",
+  "navigationBarTitleText": "企业中心",
   "usingComponents": {
-    "stats-panel": "/components/stats-panel/stats-panel",
-    "menu-list": "/components/menu-list/menu-list",
-    "logout-btn": "/components/logout-btn/logout-btn"
+    "company-tabbar": "/components/company-tabbar/company-tabbar"
   }
 }

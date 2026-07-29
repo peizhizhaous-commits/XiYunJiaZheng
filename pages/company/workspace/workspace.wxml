@@ -1,26 +1,122 @@
-<view class="page">
-  <view class="metrics-section">
-    <view class="metric-card" wx:for="{{metricsItems}}" wx:key="label">
-      <text class="metric-value">{{item.value}}</text>
-      <text class="metric-label">{{item.label}}</text>
+<view class="page" wx:if="{{loaded}}">
+  <!-- 顶部概览 -->
+  <view class="overview-header">
+    <view class="overview-title">
+      <text class="ov-title-text">数据看板</text>
+      <text class="ov-sub">实时掌握派单动态</text>
+    </view>
+    <view class="overview-period" bindtap="onSwitchPeriod">
+      <text class="period-text">{{periodText}}</text>
+      <text class="period-arrow">›</text>
     </view>
   </view>
 
-  <view class="nanny-section">
-    <text class="section-title">合作阿姨</text>
-    <view class="nanny-list">
-      <view class="nanny-item" wx:for="{{nannyList}}" wx:key="id">
-        <avatar name="{{item.name}}" size="sm"></avatar>
-        <view class="nanny-info">
-          <view class="nanny-name-row">
-            <text class="nanny-name">{{item.name}}</text>
-            <text class="nanny-level">{{item.level}}</text>
+  <!-- 核心指标 -->
+  <view class="metrics-grid">
+    <view class="metric-card">
+      <view class="metric-top">
+        <text class="metric-value">{{metrics.monthOrders}}</text>
+        <view class="metric-trend up">
+          <text class="trend-arrow">↑</text>
+          <text class="trend-value">12%</text>
+        </view>
+      </view>
+      <text class="metric-label">本月派单</text>
+      <view class="metric-bar"><view class="bar-inner" style="width:72%"></view></view>
+    </view>
+    <view class="metric-card">
+      <view class="metric-top">
+        <text class="metric-value">{{metrics.matchRate}}</text>
+        <view class="metric-trend up">
+          <text class="trend-arrow">↑</text>
+          <text class="trend-value">5%</text>
+        </view>
+      </view>
+      <text class="metric-label">匹配成功率</text>
+      <view class="metric-bar"><view class="bar-inner" style="width:96%"></view></view>
+    </view>
+    <view class="metric-card">
+      <view class="metric-top">
+        <text class="metric-value">{{metrics.completionRate}}</text>
+        <view class="metric-trend up">
+          <text class="trend-arrow">↑</text>
+          <text class="trend-value">3%</text>
+        </view>
+      </view>
+      <text class="metric-label">完成率</text>
+      <view class="metric-bar"><view class="bar-inner" style="width:88%"></view></view>
+    </view>
+    <view class="metric-card">
+      <view class="metric-top">
+        <text class="metric-value">{{metrics.avgAuditTime}}</text>
+        <view class="metric-trend down">
+          <text class="trend-arrow">↓</text>
+          <text class="trend-value">8%</text>
+        </view>
+      </view>
+      <text class="metric-label">平均验收</text>
+      <view class="metric-bar"><view class="bar-inner" style="width:40%"></view></view>
+    </view>
+  </view>
+
+  <!-- 订单状态分布 -->
+  <view class="chart-card">
+    <view class="chart-header">
+      <text class="chart-title">订单状态分布</text>
+    </view>
+    <view class="chart-bars">
+      <view class="chart-row" wx:for="{{statusData}}" wx:key="label">
+        <text class="chart-label">{{item.label}}</text>
+        <view class="chart-bar-wrap">
+          <view class="chart-bar-inner" style="width:{{item.percent}}%;background-color:{{item.color}};"></view>
+        </view>
+        <text class="chart-value">{{item.count}}单</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 服务类型分布 -->
+  <view class="chart-card">
+    <view class="chart-header">
+      <text class="chart-title">服务类型占比</text>
+    </view>
+    <view class="pie-legend">
+      <view class="legend-item" wx:for="{{serviceTypes}}" wx:key="name">
+        <view class="legend-dot" style="background-color:{{item.color}};"></view>
+        <text class="legend-name">{{item.name}}</text>
+        <text class="legend-value">{{item.count}}单</text>
+        <text class="legend-percent">{{item.percent}}%</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 活跃阿姨 TOP 榜 -->
+  <view class="rank-card">
+    <view class="rank-header">
+      <text class="rank-title">活跃阿姨 TOP 5</text>
+    </view>
+    <view class="rank-list">
+      <view class="rank-item" wx:for="{{topNannies}}" wx:key="id">
+        <view class="rank-no {{index < 3 ? 'top' : ''}}">
+          <text class="no-text">{{index + 1}}</text>
+        </view>
+        <view class="rank-avatar">
+          <text class="avatar-init">{{item.name.charAt(0)}}</text>
+        </view>
+        <view class="rank-info">
+          <view class="rank-name-row">
+            <text class="rank-name">{{item.name}}</text>
+            <text class="rank-level">{{item.level}}</text>
           </view>
-          <text class="nanny-stats">接单 {{item.orderCount}}次 | 好评 {{item.goodRate}}</text>
+          <text class="rank-meta">接单 {{item.orderCount}}次 · 好评 {{item.goodRate}}</text>
+        </view>
+        <view class="rank-score">
+          <text class="score-value">{{item.score}}</text>
         </view>
       </view>
     </view>
   </view>
 
-  <view style="height: 130rpx;"></view>
+  <view style="height: 200rpx;"></view>
+  <company-tabbar selected="workspace"></company-tabbar>
 </view>

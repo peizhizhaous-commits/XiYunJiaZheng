@@ -1,0 +1,108 @@
+<view class="page" wx:if="{{order}}">
+  <!-- Order Info -->
+  <view class="section-card">
+    <view class="order-title-row">
+      <view class="status-tag status-auditing">
+        <text class="status-text">待验收</text>
+      </view>
+      <text class="order-price">¥{{order.price}}</text>
+    </view>
+    <text class="service-name">{{order.serviceName}}</text>
+    <view class="info-row">
+      <text class="info-label">服务时间</text>
+      <text class="info-value">{{order.time}}</text>
+    </view>
+    <view class="info-row">
+      <text class="info-label">服务地址</text>
+      <text class="info-value">{{order.address}}</text>
+    </view>
+    <view class="info-row">
+      <text class="info-label">接单阿姨</text>
+      <text class="info-value highlight">{{order.nannyName}}</text>
+    </view>
+  </view>
+
+  <!-- Photo Section -->
+  <view class="section-card">
+    <view class="section-header">
+      <view class="section-title-bar"></view>
+      <text class="section-title">验收照片（带水印）</text>
+      <text class="section-extra">共 {{photos.length}} 张</text>
+    </view>
+
+    <view class="photo-list">
+      <view class="photo-item" wx:for="{{photos}}" wx:key="id" bindtap="onPreviewPhoto" data-src="{{item.url}}">
+        <view class="photo-placeholder" style="background: linear-gradient(135deg, #E2E8F0, #CBD5E1);">
+          <view class="photo-icon-camera"></view>
+          <view class="photo-watermark">
+            <text class="wm-time">{{item.time}}</text>
+            <text class="wm-loc">{{item.location}}</text>
+          </view>
+        </view>
+        <view class="photo-meta">
+          <text class="photo-time">{{item.time}}</text>
+          <text class="photo-loc">{{item.location}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- Nanny Confirm Info -->
+  <view class="section-card">
+    <view class="confirm-row">
+      <view class="confirm-icon-box">
+        <view class="icon-check"></view>
+      </view>
+      <view class="confirm-info">
+        <text class="confirm-title">阿姨确认已完成服务</text>
+        <text class="confirm-desc">提交时间：{{order.submitTime}}</text>
+      </view>
+      <view class="confirm-status">
+        <text class="confirm-text">待审核</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- Bottom tips -->
+  <view class="tips-bar">
+    <view class="tips-icon-box"><text class="tips-icon">i</text></view>
+    <text class="tips-text">服务已完，请线下联系阿姨结算</text>
+  </view>
+
+  <!-- Action Buttons -->
+  <view class="action-bar">
+    <view class="action-btn reject-btn" bindtap="onReject">
+      <view class="reject-icon"></view>
+      <text class="action-text">驳回</text>
+    </view>
+    <view class="action-btn pass-btn" bindtap="onPass">
+      <view class="pass-icon"></view>
+      <text class="action-text">验收通过</text>
+    </view>
+  </view>
+
+  <!-- Reject Modal -->
+  <view class="modal-mask" wx:if="{{showRejectModal}}" bindtap="onCancelReject"></view>
+  <view class="reject-modal" wx:if="{{showRejectModal}}">
+    <view class="reject-header">
+      <text class="reject-title">请选择驳回原因</text>
+      <view class="reject-close" bindtap="onCancelReject">
+        <text class="close-text">×</text>
+      </view>
+    </view>
+    <view class="reject-list">
+      <view class="reject-item {{item.checked ? 'checked' : ''}}" wx:for="{{rejectReasons}}" wx:key="id" bindtap="onToggleReason" data-id="{{item.id}}">
+        <view class="checkbox-box">
+          <view class="checkbox-inner" wx:if="{{item.checked}}"></view>
+        </view>
+        <text class="reject-text">{{item.label}}</text>
+      </view>
+    </view>
+    <view class="reject-other">
+      <textarea class="reject-input" placeholder="其他原因（选填）" value="{{otherReason}}" bindinput="onOtherReason" maxlength="100"></textarea>
+    </view>
+    <view class="reject-submit" bindtap="onConfirmReject">
+      <text class="reject-submit-text">确认驳回</text>
+    </view>
+  </view>
+</view>

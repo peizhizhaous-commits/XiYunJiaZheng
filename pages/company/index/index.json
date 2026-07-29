@@ -1,9 +1,6 @@
 {
   "navigationBarTitleText": "派单中心",
   "usingComponents": {
-    "stats-panel": "/components/stats-panel/stats-panel",
-    "section-header": "/components/section-header/section-header",
-    "mini-card": "/components/mini-card/mini-card",
-    "empty-state": "/components/empty-state/empty-state"
+    "company-tabbar": "/components/company-tabbar/company-tabbar"
   }
 }

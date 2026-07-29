@@ -1,0 +1,20 @@
+<view class="tabbar">
+  <view class="tab-item {{selected === 'index' ? 'active' : ''}}" data-tab="index" bindtap="onSwitch">
+    <view class="tab-icon-box">
+      <view class="icon-home {{selected === 'index' ? 'active' : ''}}"></view>
+    </view>
+    <text class="tab-text">首页</text>
+  </view>
+  <view class="tab-item {{selected === 'workspace' ? 'active' : ''}}" data-tab="workspace" bindtap="onSwitch">
+    <view class="tab-icon-box">
+      <view class="icon-work {{selected === 'workspace' ? 'active' : ''}}"></view>
+    </view>
+    <text class="tab-text">工作台</text>
+  </view>
+  <view class="tab-item {{selected === 'profile' ? 'active' : ''}}" data-tab="profile" bindtap="onSwitch">
+    <view class="tab-icon-box">
+      <view class="icon-user {{selected === 'profile' ? 'active' : ''}}"></view>
+    </view>
+    <text class="tab-text">我的</text>
+  </view>
+</view>

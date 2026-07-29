@@ -1,7 +1,6 @@
 {
   "navigationBarTitleText": "数据看板",
   "usingComponents": {
-    "stats-panel": "/components/stats-panel/stats-panel",
-    "avatar": "/components/avatar/avatar"
+    "company-tabbar": "/components/company-tabbar/company-tabbar"
   }
 }

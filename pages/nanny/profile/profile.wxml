@@ -1,7 +1,7 @@
 <view class="page" wx:if="{{user}}">
   <view class="header">
     <view class="user-info">
-      <view class="avatar-wrap" bindtap="onAvatarTap">
+      <view class="avatar-wrap">
         <view class="avatar">
           <text class="avatar-text">{{user.nickname.charAt(0)}}</text>
         </view>
@@ -10,146 +10,144 @@
         <view class="name-row">
           <text class="user-name">{{user.nickname}}</text>
           <view class="reputation-tag">
-            <text class="reputation-text">⭐ {{user.reputation}}</text>
+            <text class="reputation-text">🏅 {{user.credit_label || '优选阿姨'}}</text>
           </view>
         </view>
-        <text class="user-meta">服务年限 {{user.serviceYears}}年</text>
-        <text class="user-meta">好评率 {{user.goodReviewRate}}</text>
-      </view>
-    </view>
-  </view>
-
-  <view class="action-section">
-    <view class="action-card invite-card">
-      <view class="action-icon">🎁</view>
-      <view class="action-info">
-        <text class="action-title">邀请有礼</text>
-        <text class="action-desc">邀请好友注册 赚取现金奖励</text>
-      </view>
-      <view class="action-btn invite-btn" bindtap="onInvite">
-        <text class="btn-text">去邀请</text>
-      </view>
-    </view>
-    <view class="action-card verify-card">
-      <view class="action-icon">✅</view>
-      <view class="action-info">
-        <text class="action-title">实名认证</text>
-        <text class="action-desc">完成认证 接单更安心</text>
-      </view>
-      <view class="action-status">
-        <text class="status-text">已认证</text>
-        <text class="status-arrow">›</text>
-      </view>
-    </view>
-  </view>
-
-  <view class="service-section">
-    <view class="section-header">
-      <text class="section-title">我的服务</text>
-    </view>
-    <view class="service-grid">
-      <view class="service-item" bindtap="onServiceSkills">
-        <view class="service-icon-wrap">
-          <text class="service-icon">📋</text>
-        </view>
-        <text class="service-name">服务技能</text>
-      </view>
-      <view class="service-item" bindtap="onServiceArea">
-        <view class="service-icon-wrap">
-          <text class="service-icon">📍</text>
-        </view>
-        <text class="service-name">服务区域</text>
-      </view>
-      <view class="service-item" bindtap="onServiceAlbum">
-        <view class="service-icon-wrap">
-          <text class="service-icon">📷</text>
-        </view>
-        <text class="service-name">服务相册</text>
-      </view>
-      <view class="service-item" bindtap="onTraining">
-        <view class="service-icon-wrap">
-          <text class="service-icon">📚</text>
-        </view>
-        <text class="service-name">培训中心</text>
-      </view>
-    </view>
-  </view>
-
-  <view class="income-section">
-    <view class="section-header">
-      <text class="section-title">账户收益</text>
-    </view>
-    <view class="income-list">
-      <view class="income-item" bindtap="onWithdraw">
-        <view class="income-left">
-          <text class="income-icon">💰</text>
-          <text class="income-title">收益提现</text>
-        </view>
-        <view class="income-right">
-          <text class="income-balance">可提现余额: ¥{{user.withdrawBalance}}</text>
-          <text class="income-arrow">›</text>
-        </view>
-      </view>
-      <view class="income-item" bindtap="onIncomeDetail">
-        <view class="income-left">
-          <text class="income-icon">📊</text>
-          <text class="income-title">收入明细</text>
-        </view>
-        <text class="income-arrow">›</text>
-      </view>
-    </view>
-  </view>
-
-  <view class="menu-section">
-    <view class="section-header">
-      <text class="section-title">更多功能</text>
-    </view>
-    <view class="menu-list">
-      <view class="menu-item" bindtap="onPersonalInfo">
-        <view class="menu-left">
-          <text class="menu-icon">👤</text>
-          <text class="menu-title">个人信息</text>
-        </view>
-        <view class="menu-right">
-          <text class="menu-desc">完善资料，更多订单</text>
-          <text class="menu-arrow">›</text>
-        </view>
-      </view>
-      <view class="menu-item" bindtap="onMessage">
-        <view class="menu-left">
-          <text class="menu-icon">🔔</text>
-          <text class="menu-title">消息通知</text>
-        </view>
-        <view class="menu-right">
-          <text class="menu-desc">订单、系统通知等</text>
-          <text class="menu-arrow">›</text>
-        </view>
-      </view>
-      <view class="menu-item" bindtap="onSettings">
-        <view class="menu-left">
-          <text class="menu-icon">⚙️</text>
-          <text class="menu-title">设置</text>
-        </view>
-        <view class="menu-right">
-          <text class="menu-desc">账号与安全、隐私等</text>
-          <text class="menu-arrow">›</text>
+        <text class="user-meta">服务年限 {{user.serviceYears || 3}}年 · 好评率 {{user.goodReviewRate || '98%'}}</text>
+        <view class="cert-tags">
+          <view class="cert-tag"><text class="cert-dot"></text>身份已认证</view>
+          <view class="cert-tag"><text class="cert-dot"></text>健康证已认证</view>
+          <view class="cert-tag"><text class="cert-dot"></text>技能认证</view>
         </view>
       </view>
     </view>
   </view>
 
-  <view class="contact-section">
-    <view class="section-header">
-      <text class="section-title">联系官方客服</text>
-    </view>
-    <view class="contact-content">
-      <text class="contact-desc">有问题？联系我们的官方客服</text>
-      <view class="wechat-info">
-        <text class="wechat-label">微信号：</text>
-        <text class="wechat-value">{{wechatId}}</text>
-        <view class="copy-btn" bindtap="onCopyWechat">
-          <text class="copy-text">复制微信号</text>
+  <view class="guide-card" bindtap="onCompleteProfile">
+    <view class="guide-left">
+      <view class="guide-icon-box">
+        <view class="icon-pencil"></view>
+      </view>
+      <view class="guide-info">
+        <text class="guide-title">完善个人资料，接更多好单</text>
+        <text class="guide-desc">资料越完善，匹配的信息越精准，越容易接到心仪的订单哦</text>
+        <view class="progress-row">
+          <view class="progress-bar"><view class="progress-inner" style="width:{{profileProgress || 80}}%"></view></view>
+          <text class="progress-text">{{profileProgress || 80}}%</text>
         </view>
+      </view>
+    </view>
+    <view class="guide-btn"><text class="guide-btn-text">去完善</text></view>
+  </view>
+
+  <view class="quick-row">
+    <view class="quick-item" bindtap="onInvite">
+      <view class="quick-icon-box">
+        <view class="icon-gift"></view>
+      </view>
+      <text class="quick-title">邀请有礼</text>
+      <view class="quick-btn"><text class="quick-btn-text">去邀请</text></view>
+    </view>
+    <view class="quick-item" bindtap="onVerify">
+      <view class="quick-icon-box">
+        <view class="icon-shield"></view>
+      </view>
+      <text class="quick-title">实名认证</text>
+      <text class="quick-status">已认证</text>
+    </view>
+    <view class="quick-item" bindtap="onMyEvaluation">
+      <view class="quick-icon-box">
+        <view class="icon-star"></view>
+      </view>
+      <text class="quick-title">我的评价</text>
+      <text class="quick-status-num">{{evaluationCount || 128}}条</text>
+    </view>
+    <view class="quick-item" bindtap="onMyScore">
+      <view class="quick-icon-box">
+        <view class="icon-trophy"></view>
+      </view>
+      <text class="quick-title">我的等级</text>
+      <text class="quick-status-num">Lv.{{level || 3}}</text>
+    </view>
+  </view>
+
+  <view class="func-section">
+    <view class="func-grid">
+      <view class="func-item" bindtap="onServiceSkills">
+        <view class="func-icon-box"><view class="icon-doc"></view></view>
+        <text class="func-name">服务技能</text>
+      </view>
+      <view class="func-item" bindtap="onServiceArea">
+        <view class="func-icon-box"><view class="icon-locate"></view></view>
+        <text class="func-name">服务区域</text>
+      </view>
+      <view class="func-item" bindtap="onServiceAlbum">
+        <view class="func-icon-box"><view class="icon-image"></view></view>
+        <text class="func-name">我的相册</text>
+      </view>
+      <view class="func-item" bindtap="onTraining">
+        <view class="func-icon-box"><view class="icon-book"></view></view>
+        <text class="func-name">培训中心</text>
+      </view>
+      <view class="func-item" bindtap="onTools">
+        <view class="func-icon-box"><view class="icon-tool"></view></view>
+        <text class="func-name">服务工具</text>
+      </view>
+      <view class="func-item" bindtap="onStandard">
+        <view class="func-icon-box"><view class="icon-rule"></view></view>
+        <text class="func-name">服务规范</text>
+      </view>
+      <view class="func-item" bindtap="onHelp">
+        <view class="func-icon-box"><view class="icon-help"></view></view>
+        <text class="func-name">帮助中心</text>
+      </view>
+      <view class="func-item" bindtap="onFeedback">
+        <view class="func-icon-box"><view class="icon-msg"></view></view>
+        <text class="func-name">意见反馈</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="notify-section">
+    <view class="notify-item" bindtap="onOrderNotice">
+      <view class="notify-left">
+        <view class="notify-icon-box"><view class="icon-bell"></view></view>
+        <text class="notify-title">订单通知</text>
+      </view>
+      <view class="notify-right">
+        <text class="notify-desc">接单、消息通知</text>
+        <text class="notify-arrow">›</text>
+      </view>
+    </view>
+    <view class="notify-item" bindtap="onMessageCenter">
+      <view class="notify-left">
+        <view class="notify-icon-box"><view class="icon-chat"></view></view>
+        <text class="notify-title">消息中心</text>
+        <view class="red-dot" wx:if="{{messageCount > 0}}"><text class="red-dot-num">{{messageCount}}</text></view>
+      </view>
+      <view class="notify-right">
+        <text class="notify-desc">系统消息、活动</text>
+        <text class="notify-arrow">›</text>
+      </view>
+    </view>
+    <view class="notify-item" bindtap="onContactService">
+      <view class="notify-left">
+        <view class="notify-icon-box"><view class="icon-service"></view></view>
+        <text class="notify-title">联系客服</text>
+      </view>
+      <view class="notify-right">
+        <text class="notify-desc">官方客服在线</text>
+        <text class="notify-arrow">›</text>
+      </view>
+    </view>
+    <view class="notify-item" bindtap="onSettings">
+      <view class="notify-left">
+        <view class="notify-icon-box"><view class="icon-setting"></view></view>
+        <text class="notify-title">设置</text>
+      </view>
+      <view class="notify-right">
+        <text class="notify-desc">账号安全、隐私</text>
+        <text class="notify-arrow">›</text>
       </view>
     </view>
   </view>
