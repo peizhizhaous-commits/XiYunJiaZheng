@@ -83,8 +83,9 @@ page {
 
 .tabs-bar {
   display: flex;
-  padding: 16rpx 24rpx;
+  padding: 16rpx 16rpx;
   border-bottom: 1rpx solid #F1F5F9;
+  gap: 8rpx;
 }
 
 .tab-item {
@@ -92,9 +93,11 @@ page {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8rpx;
-  padding: 8rpx 0;
-  border-radius: 20rpx;
+  gap: 6rpx;
+  padding: 10rpx 4rpx;
+  border-radius: 24rpx;
+  white-space: nowrap;
+  transition: all 0.2s;
 }
 
 .tab-item.active {
@@ -102,7 +105,7 @@ page {
 }
 
 .tab-text {
-  font-size: 24rpx;
+  font-size: 22rpx;
   color: #64748B;
 }
 
@@ -117,6 +120,8 @@ page {
   background-color: #F1F5F9;
   padding: 2rpx 10rpx;
   border-radius: 12rpx;
+  min-width: 28rpx;
+  text-align: center;
 }
 
 .tab-item.active .tab-count {
@@ -156,6 +161,14 @@ page {
   color: #2563EB;
 }
 
+.status-communicate {
+  background-color: #F5F3FF;
+}
+
+.status-communicate .status-text {
+  color: #7C3AED;
+}
+
 .status-serving {
   background-color: #ECFDF5;
 }
@@ -170,6 +183,14 @@ page {
 
 .status-review .status-text {
   color: #D97706;
+}
+
+.status-completed {
+  background-color: #F1F5F9;
+}
+
+.status-completed .status-text {
+  color: #64748B;
 }
 
 .status-text {

@@ -3,7 +3,7 @@
   "projectname": "2609_XiYunJiaZheng",
   "condition": {},
   "setting": {
-    "urlCheck": true,
+    "urlCheck": false,
     "coverView": true,
     "lazyloadPlaceholderEnable": false,
     "skylineRenderEnable": false,

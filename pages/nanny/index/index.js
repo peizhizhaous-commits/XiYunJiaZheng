@@ -20,11 +20,13 @@ Page({
     var self = this
     var sysInfo = wx.getSystemInfoSync()
     var menuButtonInfo = wx.getMenuButtonBoundingClientRect()
-    var navHeight = (sysInfo.statusBarHeight || 20) + 44
+    var sBar = sysInfo.statusBarHeight || 20
+    // WXML 导航栏有 padding-top:sBar + height:sBar+44 (content-box)，实际渲染高度 = 2*sBar + 44
+    var navHeight = sBar + (sBar + 44)
     var categoryHeight = 80
     var scrollHeight = sysInfo.windowHeight - navHeight - categoryHeight
     self.setData({
-      statusBarHeight: sysInfo.statusBarHeight || 20,
+      statusBarHeight: sBar,
       capsuleWidth: menuButtonInfo.width || 80,
       scrollViewHeight: scrollHeight
     })
@@ -186,11 +188,21 @@ Page({
   },
 
   onScroll: function(e) {
-    this.setData({ scrollTop: e.detail.scrollTop })
+    // 优化：防抖处理，避免频繁 setData
+    var newTop = e.detail.scrollTop
+    if (Math.abs(newTop - this.data.scrollTop) > 50) {
+      this.setData({ scrollTop: newTop })
+    }
   },
 
   onShow: function() {
-    this.setData({ scrollTop: this.data.scrollTop })
+    var self = this
+    // 修复顶部空白：用 setTimeout 而非 nextTick，确保 scroll-view 完成第一次 setData 渲染后再归零
+    // 先设为大值强制触发 scroll-top 更新（避免原值为 0 时 0→0 不触发）
+    self.setData({ scrollTop: 10000 })
+    setTimeout(function() {
+      self.setData({ scrollTop: 0 })
+    }, 80)
   },
 
   onShare: function(e) {

@@ -26,6 +26,15 @@ const getNow = function() {
   return year + '-' + month + '-' + day + ' ' + hour + ':' + minute
 }
 
+// ========== 新增：阿姨候选人池（5人，用于抢单+指派场景） ==========
+const nannyPool = [
+  { id: 'N001', name: '张阿姨', phone: '13812345001', avatar: '张', level: '金牌', rating: 4.9, orderCount: 128, goodRate: '98%' },
+  { id: 'N002', name: '王阿姨', phone: '13812345002', avatar: '王', level: '金牌', rating: 4.8, orderCount: 156, goodRate: '97%' },
+  { id: 'N003', name: '李阿姨', phone: '13812345003', avatar: '李', level: '银牌', rating: 4.7, orderCount: 86,  goodRate: '95%' },
+  { id: 'N004', name: '赵阿姨', phone: '13812345004', avatar: '赵', level: '银牌', rating: 4.6, orderCount: 72,  goodRate: '94%' },
+  { id: 'N005', name: '刘阿姨', phone: '13812345005', avatar: '刘', level: '铜牌', rating: 4.5, orderCount: 55,  goodRate: '92%' }
+]
+
 const taskList = [
   {
     id: 'T001',
@@ -497,53 +506,90 @@ const taskList = [
   }
 ]
 
+// ============================================================
+// 阿姨端工作台任务（按新状态机编号 1-5，已过滤掉 0=待匹配）
+// 业务状态编码：0=待匹配 1=待沟通 2=待出发 3=服务中 4=待验收 5=已完成
+// ============================================================
 const workspaceTasks = [
+  // ============ 案例A：单阿姨抢单 → 待沟通 (status=1) ============
+  // 此单只有张阿姨(N001)一个人抢，在她的待沟通列表中显示"等待公司确认"
   {
-    id: 'W001',
+    id: 'W-案例A',
     serviceCode: 'daily',
     serviceName: '日常保洁',
     serviceType: '日常保洁',
-    title: '日常保洁 2-3小时',
-    addressShort: '五华区正义坊购物中心',
-    addressFull: '五华区正义路100号正义坊购物中心A座1502',
-    addressExtra: '近地铁3号线五一路站，步行约400m',
-    time: '2026-07-25 14:00',
+    title: '日常保洁 3小时',
+    addressShort: '五华区翠湖俊园',
+    addressFull: '五华区翠湖北路50号翠湖俊园3栋1502',
+    addressExtra: '近地铁3号线五一路站',
+    time: '2026-07-30 14:00',
     date: '今天 14:00',
-    price: 168,
-    distance: 3.2,
+    price: 258,
+    area: 95,
+    duration: '3',
+    distance: 2.5,
     publishedAt: getNow(),
     iconType: 'cleaning',
-    status: '进行中',
-    pictureUpload: false,
-    duration: '2-3',
-    requirements: '需自备抹布、需自备清洁剂、有宠物',
-    remark: '家里有两只布偶猫，打扫时请注意关好门窗。',
-    lat: 24.8977,
-    lng: 102.7163
+    // 核心：待沟通状态 + 候选阿姨仅1人（张阿姨）
+    status: 1,
+    candidateNannies: [
+      Object.assign({}, nannyPool[0], { bidAt: getNow() })
+    ],
+    // 此时还没指派，nannyId 为空
+    nannyId: '',
+    nannyName: '',
+    employerPhone: '13800000001',
+    wechat: 'xiyun_employer_a',
+    rejectReason: '',
+    offlineSettled: false,
+    rated: false,
+    lat: 24.8987,
+    lng: 102.7156
   },
+
+  // ============ 案例B：三人抢单 → 待沟通 (status=1) ============
+  // 此单有张/王/李 三个阿姨抢，公司端在待沟通 Tab 可见3人候选列表
+  // 若用张阿姨账号看 → 显示在"待沟通"列表中（等待公司确认）
+  // 若用赵阿姨账号看 → 不显示（她没抢）
+  // 指派给王阿姨后：张阿姨/李阿姨端的此单消失并Toast提示
   {
-    id: 'W002',
+    id: 'W-案例B',
     serviceCode: 'deep',
     serviceName: '深度保洁',
     serviceType: '深度保洁',
-    title: '深度保洁 4-5小时',
-    addressShort: '盘龙区同德昆明广场',
-    addressFull: '盘龙区北京路98号同德昆明广场B座601',
-    addressExtra: '近地铁2号线白云路站，步行约300m',
-    time: '2026-07-25 09:00',
+    title: '深度保洁 5小时',
+    addressShort: '盘龙区北辰财富中心',
+    addressFull: '盘龙区北京路1010号北辰财富中心C座2203',
+    addressExtra: '近地铁2号线北辰站B出口',
+    time: '2026-07-30 09:00',
     date: '今天 09:00',
-    price: 388,
-    distance: 5.1,
+    price: 488,
+    area: 120,
+    duration: '5',
+    distance: 6.8,
     publishedAt: getNow(),
     iconType: 'deep',
-    status: '待上传',
-    pictureUpload: true,
-    duration: '4-5',
+    // 核心：待沟通状态 + 候选阿姨3人
+    status: 1,
+    candidateNannies: [
+      Object.assign({}, nannyPool[0], { bidAt: '2026-07-30 07:58' }), // 张阿姨
+      Object.assign({}, nannyPool[1], { bidAt: '2026-07-30 08:01' }), // 王阿姨（第一个抢）
+      Object.assign({}, nannyPool[2], { bidAt: '2026-07-30 08:03' })  // 李阿姨
+    ],
+    nannyId: '',
+    nannyName: '',
+    employerPhone: '13800000002',
+    wechat: '',
+    rejectReason: '',
+    offlineSettled: false,
+    rated: false,
     requirements: '需自备工具、高温消毒',
-    remark: '重点清洁厨房和卫生间，需携带专业设备',
-    lat: 24.9088,
-    lng: 102.7356
+    remark: '厨房重点去油污，卫生间除垢',
+    lat: 24.9325,
+    lng: 102.7420
   },
+
+  // ============ 已指派：待出发 (status=2) ============
   {
     id: 'W003',
     serviceCode: 'new_house',
@@ -552,43 +598,190 @@ const workspaceTasks = [
     title: '新房开荒保洁 4-5小时',
     addressShort: '西山区南亚风情第壹城',
     addressFull: '西山区滇池路569号南亚风情第壹城C座802',
-    addressExtra: '近地铁5号线大坝站，步行约200m',
-    time: '2026-07-24 10:00',
-    date: '昨天 10:00',
+    addressExtra: '近地铁5号线大坝站',
+    time: '2026-07-30 10:00',
+    date: '今天 10:00',
     price: 680,
+    area: 90,
+    duration: '5',
     distance: 8.7,
     publishedAt: getNow(),
     iconType: 'newhouse',
-    status: '审核中',
-    pictureUpload: false,
-    duration: '4-5',
+    status: 2,
+    candidateNannies: [],  // 已指派后清空
+    nannyId: 'N001',       // 张阿姨被指派
+    nannyName: '张阿姨',
+    employerPhone: '13811113333',
+    wechat: 'xiyun_zhang_001',
+    rejectReason: '',
+    offlineSettled: false,
+    rated: false,
     requirements: '需自备工具、装修后保洁',
-    remark: '新装修房屋，需要清理建筑垃圾和灰尘',
+    remark: '新装修房屋，需注意清理灰尘',
     lat: 24.8756,
     lng: 102.6789
   },
+
+  // ============ 服务中：正常 (status=3) ============
   {
     id: 'W004',
+    serviceCode: 'daily',
+    serviceName: '日常保洁',
+    serviceType: '日常保洁',
+    title: '日常保洁 2-3小时',
+    addressShort: '五华区正义坊购物中心',
+    addressFull: '五华区正义路100号正义坊购物中心A座1502',
+    addressExtra: '近地铁3号线五一路站',
+    time: '2026-07-30 08:00',
+    date: '今天 08:00',
+    price: 168,
+    area: 95,
+    duration: '3',
+    distance: 3.2,
+    publishedAt: getNow(),
+    iconType: 'cleaning',
+    status: 3,
+    candidateNannies: [],
+    nannyId: 'N001',
+    nannyName: '张阿姨',
+    employerPhone: '13812345678',
+    wechat: '',
+    rejectReason: '',
+    offlineSettled: false,
+    rated: false,
+    requirements: '需自备抹布、清洁剂',
+    remark: '家里有两只布偶猫，注意关好门窗',
+    lat: 24.8977,
+    lng: 102.7163
+  },
+
+  // ============ 服务中：驳回重做 (status=3 + rejectReason 非空) ============
+  {
+    id: 'W005',
+    serviceCode: 'appliance',
+    serviceName: '家电清洗',
+    serviceType: '家电清洗',
+    title: '油烟机深度清洗 2小时',
+    addressShort: '官渡区世纪城',
+    addressFull: '官渡区金源大道1号世纪城华春苑20栋1801',
+    addressExtra: '近地铁1号线珥季路站',
+    time: '2026-07-29 14:00',
+    date: '昨天 14:00',
+    price: 198,
+    area: 75,
+    duration: '2',
+    distance: 11.3,
+    publishedAt: getNow(),
+    iconType: 'cleaning',
+    status: 3,
+    candidateNannies: [],
+    nannyId: 'N001',
+    nannyName: '张阿姨',
+    employerPhone: '13655556666',
+    wechat: '',
+    // 驳回原因：非空即驳回打回重做
+    rejectReason: '厨房油烟机清洗不彻底，油污残留明显，请重新处理后再提交验收。',
+    offlineSettled: false,
+    rated: false,
+    lat: 24.8512,
+    lng: 102.8234
+  },
+
+  // ============ 待验收 (status=4) ============
+  {
+    id: 'W006',
     serviceCode: 'glass',
     serviceName: '玻璃清洗',
     serviceType: '玻璃清洗',
-    title: '玻璃清洗 2小时',
-    addressShort: '官渡区昆明国际会展中心',
-    addressFull: '官渡区世纪大道1688号昆明国际会展中心A馆305',
-    addressExtra: '近地铁1号线福德站，步行约500m',
-    time: '2026-07-23 15:30',
-    date: '前天 15:30',
-    price: 258,
-    distance: 4.5,
+    title: '全屋玻璃清洗 3小时',
+    addressShort: '五华区金鼎科技园',
+    addressFull: '五华区学府路68号金鼎科技园18号综合楼502',
+    addressExtra: '近地铁4号线金鼎山北路站',
+    time: '2026-07-29 09:00',
+    date: '昨天 09:00',
+    price: 328,
+    area: 150,
+    duration: '3',
+    distance: 4.2,
     publishedAt: getNow(),
     iconType: 'glass',
-    status: '已完成',
-    pictureUpload: false,
-    duration: '2',
+    status: 4,
+    candidateNannies: [],
+    nannyId: 'N001',
+    nannyName: '张阿姨',
+    employerPhone: '13777778888',
+    wechat: '',
+    rejectReason: '',
+    offlineSettled: false,
+    rated: false,
+    pictureUpload: true,
     requirements: '玻璃清洁',
-    remark: '高层作业，需要有高空作业经验',
-    lat: 24.8872,
-    lng: 102.7987
+    remark: '共12扇窗户，含落地窗',
+    lat: 24.9212,
+    lng: 102.6876
+  },
+
+  // ============ 已完成：等待线下结算 + 评价 (status=5) ============
+  {
+    id: 'W007',
+    serviceCode: 'daily',
+    serviceName: '日常保洁',
+    serviceType: '日常保洁',
+    title: '日常保洁 3小时',
+    addressShort: '杨浦区·五角场',
+    addressFull: '杨浦区淞沪路303号1502室',
+    addressExtra: '近地铁10号线江湾体育场站',
+    time: '2026-07-28 14:00',
+    date: '前天 14:00',
+    price: 258,
+    area: 90,
+    duration: '3',
+    distance: 5.0,
+    publishedAt: getNow(),
+    iconType: 'cleaning',
+    status: 5,
+    candidateNannies: [],
+    nannyId: 'N001',
+    nannyName: '张阿姨',
+    employerPhone: '13799990000',
+    wechat: '',
+    rejectReason: '',
+    offlineSettled: false,   // 等待阿姨点击"确认已线下结算"
+    rated: false,            // 未评价雇主
+    lat: 24.8800,
+    lng: 102.7000
+  },
+
+  // ============ 已完成：已结算已评价 (status=5) ============
+  {
+    id: 'W008',
+    serviceCode: 'deep',
+    serviceName: '深度保洁',
+    serviceType: '深度保洁',
+    title: '深度保洁 4小时',
+    addressShort: '普陀区·长寿路',
+    addressFull: '普陀区长寿路818号2203室',
+    addressExtra: '近地铁13号线长寿路站',
+    time: '2026-07-27 09:00',
+    date: '大前天 09:00',
+    price: 488,
+    area: 110,
+    duration: '4',
+    distance: 7.5,
+    publishedAt: getNow(),
+    iconType: 'deep',
+    status: 5,
+    candidateNannies: [],
+    nannyId: 'N001',
+    nannyName: '张阿姨',
+    employerPhone: '13800001111',
+    wechat: '',
+    rejectReason: '',
+    offlineSettled: true,
+    rated: true,
+    rateTags: ['态度友好', '结算及时'],
+    lat: 24.8600,
+    lng: 102.6900
   }
 ]
 
@@ -628,5 +821,6 @@ module.exports = {
   workspaceTasks,
   statsData,
   profileData,
-  statusTabs
+  statusTabs,
+  nannyPool  // 新增：5人阿姨候选池（抢单+指派场景用）
 }

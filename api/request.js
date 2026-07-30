@@ -1,4 +1,5 @@
-var BASE_URL = 'https://api.xiyun-jiazheng.com'
+var USE_LOCAL = true
+var BASE_URL = USE_LOCAL ? 'http://localhost:3000' : 'https://api.xiyun-jiazheng.com'
 
 function getToken() {
   return wx.getStorageSync('token') || ''

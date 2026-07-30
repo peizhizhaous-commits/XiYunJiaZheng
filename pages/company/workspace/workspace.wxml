@@ -1,9 +1,9 @@
 <view class="page" wx:if="{{loaded}}">
-  <!-- 顶部概览 -->
+  <!-- ========== 顶部概览（原数据看板保留） ========== -->
   <view class="overview-header">
     <view class="overview-title">
-      <text class="ov-title-text">数据看板</text>
-      <text class="ov-sub">实时掌握派单动态</text>
+      <text class="ov-title-text">公司工作台</text>
+      <text class="ov-sub">派单 · 指派 · 验收 一站式管理</text>
     </view>
     <view class="overview-period" bindtap="onSwitchPeriod">
       <text class="period-text">{{periodText}}</text>
@@ -11,7 +11,7 @@
     </view>
   </view>
 
-  <!-- 核心指标 -->
+  <!-- ========== 核心指标（4卡片） ========== -->
   <view class="metrics-grid">
     <view class="metric-card">
       <view class="metric-top">
@@ -59,7 +59,156 @@
     </view>
   </view>
 
-  <!-- 订单状态分布 -->
+  <!-- ========== 订单管理（5 Tab 核心区块） ========== -->
+  <view class="orders-section">
+    <view class="section-header">
+      <text class="section-title">订单管理</text>
+    </view>
+
+    <!-- 5 个业务节点 Tab：待沟通 / 待出发 / 服务中 / 待验收 / 已完成 -->
+    <view class="tabs-bar">
+      <view class="tab-item {{currentTab === index ? 'active' : ''}}"
+            wx:for="{{tabs}}" wx:key="*this"
+            data-index="{{index}}" bindtap="onTabTap">
+        <text class="tab-text">{{item}}</text>
+        <text class="tab-count">{{tabCounts[index]}}</text>
+      </view>
+    </view>
+
+    <!-- ====== 列表渲染：有数据时 ====== -->
+    <view class="order-list" wx:if="{{displayOrderList.length > 0}}">
+      <view class="order-item" wx:for="{{displayOrderList}}" wx:key="id" bindtap="tapOrder">
+        <!-- 订单状态标签（颜色按 status 动态渲染） -->
+        <view class="order-status" style="background-color: {{item.statusBg}};">
+          <text class="status-text" style="color: {{item.statusColor}};">{{item.statusLabel}}</text>
+        </view>
+
+        <view class="order-content">
+          <view class="order-title-row">
+            <text class="order-title">{{item.serviceName}} {{item.duration || 3}}小时</text>
+            <text class="order-time">{{item.date || '未安排'}}</text>
+          </view>
+          <view class="order-info-row">
+            <text class="order-area">{{item.area || 90}}m²</text>
+            <text class="order-duration">{{item.duration || 3}}h</text>
+          </view>
+          <view class="order-address">
+            <text class="address-text">{{item.addressShort || '地址'}}</text>
+          </view>
+          <view class="order-address">
+            <text class="address-detail">{{item.addressFull || ''}}</text>
+          </view>
+
+          <!-- ========== 待沟通 status=1（Tab 0）：候选阿姨列表 + 指派按钮 ========== -->
+          <view wx:if="{{item.status === 1}}" class="candidate-block">
+            <view class="candidate-header">
+              <text class="candidate-title">👥 候选阿姨 ({{item.candidateCount}}人)</text>
+              <text wx:if="{{item.candidateCount > 0}}" class="candidate-hint">点击右侧【指派TA】确认唯一接单阿姨</text>
+            </view>
+            <view class="candidate-list" wx:if="{{item.candidateCount > 0}}">
+              <!-- 每个候选阿姨一行：头像 + 信息 + 电话按钮 + 指派按钮 -->
+              <view class="candidate-card" wx:for="{{item.candidateNannies}}" wx:for-item="n" wx:key="id">
+                <view class="candidate-avatar" style="background: linear-gradient(135deg, #3B82F6, #2563EB);">
+                  <text class="candidate-avatar-text">{{n.avatar}}</text>
+                </view>
+                <view class="candidate-info">
+                  <view class="candidate-info-row">
+                    <text class="candidate-name">{{n.name}}</text>
+                    <view class="candidate-level" style="background-color: {{n.level === '金牌' ? '#FEF3C7' : (n.level === '银牌' ? '#F1F5F9' : '#E0F2FE')}}; color: {{n.level === '金牌' ? '#92400E' : (n.level === '银牌' ? '#475569' : '#0369A1')}};">
+                      <text>{{n.level}}</text>
+                    </view>
+                    <text class="candidate-rating" wx:if="{{n.rating}}">⭐ {{n.rating}}</text>
+                  </view>
+                  <view class="candidate-meta-row">
+                    <text class="candidate-phone">📞 {{n.phone}}</text>
+                    <text class="candidate-bid" wx:if="{{n.bidAt}}">抢单于 {{n.bidAt}}</text>
+                  </view>
+                </view>
+                <view class="candidate-actions">
+                  <!-- 电话按钮 -->
+                  <view class="candidate-call-btn" data-phone="{{n.phone}}" catchtap="callNanny">
+                    <text>📞</text>
+                  </view>
+                  <!-- 指派TA 蓝色按钮 -->
+                  <view class="candidate-assign-btn"
+                        data-order-id="{{item.id}}"
+                        data-nanny-id="{{n.id}}"
+                        data-nanny-name="{{n.name}}"
+                        catchtap="onAssignTap">
+                    <text>指派TA</text>
+                  </view>
+                </view>
+              </view>
+            </view>
+            <view class="candidate-empty" wx:else>
+              <text>暂无阿姨抢单，等待中...</text>
+            </view>
+          </view>
+
+          <!-- ========== 待出发 status=2（Tab 1）：展示已指派的接单阿姨 ========== -->
+          <view wx:if="{{item.status === 2}}" class="assigned-block">
+            <view class="assigned-header">
+              <text class="assigned-title">✅ 已指派阿姨</text>
+            </view>
+            <view class="assigned-card">
+              <view class="assigned-avatar" style="background: linear-gradient(135deg, #10B981, #059669);">
+                <text class="assigned-avatar-text">{{item.nannyAvatar || item.nannyName.charAt(0)}}</text>
+              </view>
+              <view class="assigned-info">
+                <text class="assigned-name">{{item.nannyName || '接单阿姨'}}</text>
+                <text class="assigned-id">ID: {{item.nannyId}}</text>
+              </view>
+              <view class="assigned-call-btn"
+                    data-nanny-id="{{item.nannyId}}"
+                    catchtap="callAssignedNanny">
+                <text>📞 联系阿姨</text>
+              </view>
+            </view>
+          </view>
+
+          <!-- ========== 服务中 status=3（Tab 2）：驳回原因（如有） ========== -->
+          <view wx:if="{{item.status === 3 && item.rejectReason}}" class="reject-block">
+            <text class="reject-title">⚠ 驳回原因：</text>
+            <text class="reject-reason">{{item.rejectReason}}</text>
+          </view>
+
+          <!-- ========== 待验收 status=4（Tab 3）：通过 / 驳回按钮 ========== -->
+          <view wx:if="{{item.status === 4}}" class="audit-block">
+            <view class="audit-btn audit-reject" data-id="{{item.id}}" catchtap="auditReject">
+              <text>❌ 驳回</text>
+            </view>
+            <view class="audit-btn audit-pass" data-id="{{item.id}}" catchtap="auditPass">
+              <text>✅ 通过验收</text>
+            </view>
+          </view>
+
+          <!-- ========== 已完成 status=5（Tab 4）：结算标记 ========== -->
+          <view wx:if="{{item.status === 5}}" class="completed-block">
+            <text wx:if="{{item.offlineSettled}}" class="completed-tag settled">✓ 已线下结算</text>
+            <text wx:if="{{item.rated}}" class="completed-tag rated">✓ 双方已互评</text>
+          </view>
+        </view>
+
+        <view class="order-price-area">
+          <text class="order-price">¥{{item.price}}</text>
+          <text wx:if="{{item.offlineSettled}}" class="price-sub settled">已结算</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- ====== 空状态 ====== -->
+    <view class="empty-state" wx:else>
+      <text class="empty-icon">📋</text>
+      <text class="empty-text">暂无{{tabs[currentTab]}}订单</text>
+    </view>
+
+    <view class="view-all-row" bindtap="viewAllOrders">
+      <text class="view-all-text">查看全部订单</text>
+      <text class="view-all-arrow">›</text>
+    </view>
+  </view>
+
+  <!-- ========== 辅助图表（原看板保留，折叠在底部） ========== -->
   <view class="chart-card">
     <view class="chart-header">
       <text class="chart-title">订单状态分布</text>
@@ -75,7 +224,6 @@
     </view>
   </view>
 
-  <!-- 服务类型分布 -->
   <view class="chart-card">
     <view class="chart-header">
       <text class="chart-title">服务类型占比</text>
@@ -90,7 +238,6 @@
     </view>
   </view>
 
-  <!-- 活跃阿姨 TOP 榜 -->
   <view class="rank-card">
     <view class="rank-header">
       <text class="rank-title">活跃阿姨 TOP 5</text>
@@ -119,4 +266,33 @@
 
   <view style="height: 200rpx;"></view>
   <company-tabbar selected="workspace"></company-tabbar>
+
+  <!-- ========== 指派确认弹窗 ========== -->
+  <view wx:if="{{showAssignModal}}" class="modal-mask" bindtap="closeAssignModal">
+    <view class="modal-content" catchtap="">
+      <view class="modal-header">
+        <text class="modal-title">确认指派</text>
+        <text class="modal-close" bindtap="closeAssignModal">×</text>
+      </view>
+      <view class="modal-body">
+        <view style="margin-bottom: 16rpx;">
+          <text class="modal-desc">确认将该订单指派给</text>
+          <text class="modal-highlight">{{assignNannyName}}</text>
+          <text class="modal-desc">吗？</text>
+        </view>
+        <view class="modal-warn">
+          <text>· 指派后订单状态将流转为"待出发"</text>
+          <text style="display: block; margin-top: 6rpx;">· 其他候选阿姨将收到"已指派给其他阿姨"的提示</text>
+        </view>
+      </view>
+      <view class="modal-actions">
+        <view class="modal-btn cancel" bindtap="closeAssignModal">
+          <text>取消</text>
+        </view>
+        <view class="modal-btn confirm" bindtap="confirmAssign">
+          <text>确认指派</text>
+        </view>
+      </view>
+    </view>
+  </view>
 </view>

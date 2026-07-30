@@ -1,0 +1,19 @@
+{
+  "name": "xiyun-jiazheng-server",
+  "version": "0.0.3",
+  "description": "喜云家政派单平台 - 后端 API 服务",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node --watch app.js",
+    "init-db": "mysql -u root -p < sql/database.sql"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "mysql2": "^3.9.1"
+  },
+  "keywords": ["家政", "派单", "API", "express"],
+  "author": "喜云家政",
+  "license": "MIT"
+}

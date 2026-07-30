@@ -2,7 +2,7 @@ var http = require('./request')
 var mock = require('../utils/mock')
 var userModel = require('../models/user')
 
-var USE_MOCK = true
+var USE_MOCK = false
 
 function login(phone, role) {
   if (USE_MOCK) {
